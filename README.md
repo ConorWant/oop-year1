@@ -1,9 +1,9 @@
 [![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/-m6joVjf)
 
 # OOP 2025 Portfolio
-## Your Name
-### Your Group CSA/CSB/CSC/CDD/CDE/FSA/FSB/FSC/FSD/FSE  -- delete as appropriate
-### Your Tutor Duncan/Patrick/Shakeel/Hrishi/Satish -- delete as appropriate
+## Conor Barron
+### Your Group CSA
+### Your Tutor Patrick
 
 change "todo" to "completed ontime" or "completed late" when done\
 results for each exercise must also be documented in results.md is the relevant directory\

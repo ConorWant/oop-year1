@@ -11,11 +11,11 @@ results for each exercise must also be documented in results.md is the relevant 
 ## Work Schedule
 **1 Getting Started**\
 **committed by 10th February**\
-1 Hello World        -- to do\
-2 Test               -- to do\
-3 Personal Details   -- to do\
-4 Diamonds           -- to do\
-5 Questions          -- to do
+1 Hello World        -- completed ontime\
+2 Test               -- completed ontime\
+3 Personal Details   -- completed ontime\
+4 Diamonds           -- completed ontime\
+5 Questions          -- completed ontime
 
 **2 Data and Expressions**\
 **committed by 17th February**\

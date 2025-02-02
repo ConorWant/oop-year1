@@ -2,7 +2,7 @@
 
 **to be committed by 10th February**
 
-1 Hello World        ${\color{blue}-- completed}$\ 
+1 Hello World        ${\color{blue}-- completed}$\
 2 Test               ${\color{blue}-- completed}$\
 3 Personal Details   ${\color{blue}-- completed}$\
 4 Diamonds           ${\color{blue}-- completed}$\

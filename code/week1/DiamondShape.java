@@ -1,4 +1,4 @@
-package code.week1;
+package week1;
 
 public class DiamondShape
 {

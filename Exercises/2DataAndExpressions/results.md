@@ -2,9 +2,9 @@
 
 **to be committed by 17th February**
 
-1 Table of Student Grades   ${\color{green}-- todo}$\
-2 Computing Averages               ${\color{green}-- todo}$\
-3 Miles to Kilometers   ${\color{green}-- todo}$\
+1 Table of Student Grades   $${\color{blue}-- completed}$\
+2 Computing Averages               ${\color{blue}-- completed}$\
+3 Miles to Kilometers   ${\color{blue}-- completed}$\
 4 Square Calculations   ${\color{green}-- todo}$\
 5 Fraction   ${\color{green}-- todo}$
 
@@ -47,6 +47,11 @@ The average is 17.333333333333332
 ---
 
 3 -
+```
+Please enter a distance in miles
+6
+6.0 miles is 9.6561 kilometers
+```
 
 ---
 

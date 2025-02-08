@@ -33,6 +33,16 @@ Mac			31		11		34
 ---
 
 2 -
+```
+Please enter three integers and I will compute their average
+Enter the first value: 
+12
+Enter the second value: 
+16
+Enter the third value: 
+24
+The average is 17.333333333333332
+```
 
 ---
 

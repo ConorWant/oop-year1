@@ -56,6 +56,12 @@ Please enter a distance in miles
 ---
 
 4 -
+```
+Please enter the length of a side of the square as an integer: 
+2
+The perimeter of the square is 8
+The area of the square is 4
+```
 
 ---
 

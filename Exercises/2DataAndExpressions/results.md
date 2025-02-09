@@ -5,8 +5,8 @@
 1 Table of Student Grades   $${\color{blue}-- completed}$\
 2 Computing Averages               ${\color{blue}-- completed}$\
 3 Miles to Kilometers   ${\color{blue}-- completed}$\
-4 Square Calculations   ${\color{green}-- todo}$\
-5 Fraction   ${\color{green}-- todo}$
+4 Square Calculations   ${\color{blue}-- completed}$\
+5 Fraction   ${\color{blue}-- completed}$
 
 Please replace ${\color{green}-- todo}$ with ${\color{blue}-- completed}$ once done.
 
@@ -66,6 +66,12 @@ The area of the square is 4
 ---
 
 5 -
+```
+Please enter a fraction: 
+5/7
+5/7 is equivalent to 0.7142857142857143
+
+```
 
 ---
 

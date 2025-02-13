@@ -26,6 +26,13 @@ Your new salary:      £106,000.00
 ---
 
 2 -
+```
+Enter Rock, Paper or Scissors: 
+rock
+Computer plays Scissors
+
+Rock crushes scissors.  You win!!
+```
 
 ---
 

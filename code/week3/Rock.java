@@ -46,6 +46,7 @@ public class Rock
             break;
         }
         System.out.println("Computer plays " + computerPlay);
+        System.out.println();
 
         if (personPlay.equals(computerPlay))
             System.out.println("It's a tie!");

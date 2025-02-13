@@ -14,47 +14,60 @@ public class Rock
 {
     public static void main(String[] args)
     {
-        String personPlay;    //User's play -- "R", "P", or "S"
-        String computerPlay = "";  //Computer's play -- "R", "P", or "S"
-        int computerInt;      //Randomly generated number used to determine
-                              //computer's play
+        String personPlay;
+        String computerPlay = "";
+        int computerInt;
 
 
         Scanner scan = new Scanner(System.in);
         Random generator = new Random();
 
-        System.out.println("Enter R, P or S: ");
+        System.out.println("Enter Rock, Paper or Scissors: ");
         personPlay = scan.nextLine();
-        personPlay = personPlay.toUpperCase();
 
-        computerInt = generator.nextInt(4);
+        if (personPlay.equalsIgnoreCase("R") || personPlay.equals("rock"))
+            personPlay = "Rock";
+        else if (personPlay.equalsIgnoreCase("P") || personPlay.equals("paper"))
+            personPlay = "Paper";
+        else if (personPlay.equalsIgnoreCase("S") || personPlay.equals("scissors"))
+            personPlay = "Scissors";
 
-        //Translate computer's randomly generated play to string
+        computerInt = generator.nextInt(3);
         switch (computerInt)
         {
+        case 0:
+            computerPlay = "Rock";
+            break;
         case 1:
-            computerPlay = "R";
+            computerPlay = "Paper";
             break;
         case 2:
-            computerPlay = "P";
-            break;
-        case 3:
-            computerPlay = "S";
+            computerPlay = "Scissors";
             break;
         }
+        System.out.println("Computer plays " + computerPlay);
 
-
-        System.out.println(computerPlay);
-        //See who won.  Use nested ifs instead of &&.
         if (personPlay.equals(computerPlay))
             System.out.println("It's a tie!");
-        else if (personPlay.equals("R"))
-            if (computerPlay.equals("S"))
+        else if (personPlay.equals("Rock"))
+            if (computerPlay.equals("Scissors"))
                 System.out.println("Rock crushes scissors.  You win!!");
             else
-                System.out.println("test");
+                System.out.println("Paper covers rock. You lose!!");
+
+        else if (personPlay.equals("Paper"))
+            if (computerPlay.equals("Rock"))
+                System.out.println("Paper covers rock.  You win!!");
+            else
+                System.out.println("Scissors cut paper.  You lose!!");
+
+        else if (personPlay.equals("Scissors"))
+            if (computerPlay.equals("Paper"))
+                System.out.println("Scissors cut paper.  You win!!");
+            else
+                System.out.println("Rock crushes scissors.  You lose!!");
 
 
-        //...  Fill in rest of code
+
     }
 }

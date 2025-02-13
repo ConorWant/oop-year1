@@ -48,6 +48,22 @@ sihT si a elpmas .ecnetnes
 ---
 
 4 -
+```
+**************************************
+       PUNCTUATION MARKS TABLE
+**************************************
+Punctuation mark		Occurrences
+Full stop			1
+Exclamation mark		0
+Comma				3
+Single quote			0
+Double quote			0
+Semicolon			0
+Colon				0
+Hyphen				2
+Question mark			0
+Total				6
+```
 
 ---
 

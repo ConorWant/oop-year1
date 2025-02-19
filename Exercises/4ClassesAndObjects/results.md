@@ -3,7 +3,7 @@
 **to be committed by 3rd March**
 
 1 Using String Objects   ${\color{blue}-- completed}$\
-2 Dice               ${\color{green}-- todo}$\
+2 Dice               ${\color{blue}-- completed}$\
 3 Formatting Output   ${\color{green}-- todo}$\
 4 Pin Encryption  ${\color{green}-- todo}$\
 5 Sphere Calculations ${\color{green}-- todo}$
@@ -23,6 +23,20 @@ The final string is Leeds Beckett UniversityAnytown, UK
 ---
 
 2 -
+```
+Enter the number of sides for dice 1
+124
+Enter the number of sides for dice 2
+8
+Dice 1 Roll 1: 15
+Dice 2 Roll 1: 6
+Dice 1 Roll 2: 43
+Dice 2 Roll 2: 5
+Dice 1 Roll 3: 102
+Dice 2 Roll 3: 7
+Dice 1 rolled a total of 160 and rolled 53.333332 on average.
+Dice 2 rolled a total of 18 and rolled 6.0 on average.
+```
 
 ---
 

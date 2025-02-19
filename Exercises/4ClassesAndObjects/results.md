@@ -4,7 +4,7 @@
 
 1 Using String Objects   ${\color{blue}-- completed}$\
 2 Dice               ${\color{blue}-- completed}$\
-3 Formatting Output   ${\color{green}-- todo}$\
+3 Formatting Output   ${\color{blue}-- completed}$\
 4 Pin Encryption  ${\color{green}-- todo}$\
 5 Sphere Calculations ${\color{green}-- todo}$
 
@@ -41,6 +41,13 @@ Dice 2 rolled a total of 18 and rolled 6.0 on average.
 ---
 
 3 -
+```
+*****  CS Deli  *****
+Unit Price: £0.22 per pound
+Weight: 0.62 pounds
+
+TOTAL: £0.14 pounds
+```
 
 ---
 

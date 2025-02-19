@@ -1,0 +1,45 @@
+package week4;
+
+
+import java.util.ArrayList;
+
+public class Dice
+{
+    int roll_value;
+    int sides;
+
+
+    public Dice(int sides)
+    {
+        this.sides = sides;
+    }
+
+
+    public int roll()
+    {
+        roll_value = (int) (Math.random() * sides + 1);
+        return roll_value;
+    }
+
+    public int sum(ArrayList<Integer> list)
+    {
+        int sum = 0;
+        for (int i = 0; i < 3; i++)
+        {
+            sum += list.get(i);
+        }
+        return sum;
+    }
+
+    public float avg(ArrayList<Integer> list)
+    {
+        float sum = 0;
+        for (int i = 0; i < 3; i++)
+        {
+            sum += list.get(i);
+        }
+        float avg =  sum / 3;
+        return avg;
+    }
+}
+

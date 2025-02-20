@@ -6,7 +6,7 @@
 2 Dice               ${\color{blue}-- completed}$\
 3 Formatting Output   ${\color{blue}-- completed}$\
 4 Pin Encryption  ${\color{blue}-- completed}$\
-5 Sphere Calculations ${\color{green}-- todo}$
+5 Sphere Calculations ${\color{blue}-- completed}$
 
 Please replace ${\color{green}-- todo}$ with ${\color{blue}-- completed}$ once done.
 
@@ -59,6 +59,11 @@ ff031566f363
 ---
 
 5 -
+```
+Enter the radius of the sphere: 10
+The volume of the sphere is 4188.7902
+The area of the sphere is 1256.6371
+```
 
 ---
 

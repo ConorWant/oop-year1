@@ -5,7 +5,7 @@
 1 Using String Objects   ${\color{blue}-- completed}$\
 2 Dice               ${\color{blue}-- completed}$\
 3 Formatting Output   ${\color{blue}-- completed}$\
-4 Pin Encryption  ${\color{green}-- todo}$\
+4 Pin Encryption  ${\color{blue}-- completed}$\
 5 Sphere Calculations ${\color{green}-- todo}$
 
 Please replace ${\color{green}-- todo}$ with ${\color{blue}-- completed}$ once done.
@@ -52,7 +52,10 @@ TOTAL: £0.14 pounds
 ---
 
 4 -
-
+```
+Enter a 4 digit pin to encrypt: 5478
+ff031566f363
+```
 ---
 
 5 -

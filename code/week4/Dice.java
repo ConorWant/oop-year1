@@ -5,8 +5,8 @@ import java.util.ArrayList;
 
 public class Dice
 {
-    int roll_value;
-    int sides;
+    private int roll_value;
+    private int sides;
 
 
     public Dice(int sides)

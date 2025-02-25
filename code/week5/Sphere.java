@@ -1,19 +1,47 @@
 package week5;
 
+
+import java.util.ArrayList;
+import java.util.Scanner;
+
 public class Sphere
 {
     private int diameter;
-    private double radius;
-    private double area;
-    private double volume;
+    private float radius;
+    static ArrayList<Integer> diameters = new ArrayList<>();
 
-    public Sphere(int diameter)
+
+    public Sphere()
     {
-        this.diameter = diameter;
     }
+
+    public static void setDiameters(int amountSpheres)
+    {
+
+        for (int i = 0; i < amountSpheres; i++)
+        {
+            Scanner in = new Scanner(System.in);
+            System.out.println("Enter the diameter of sphere " + (i + 1) + ":");
+            int diameter = in.nextInt();
+            diameters.add(diameter);
+        }
+    }
+
+    public static void createSpheres(int amountSpheres)
+    {
+        Sphere[] spheres = new Sphere[amountSpheres];
+        for (int i = 0; i < amountSpheres; i++)
+        {
+            spheres[i] = new Sphere();
+            spheres[i].setDiameter(diameters.get(i));
+            System.out.println(spheres[i].toString());
+        }
+    }
+
 
     public int getDiameter()
     {
+
         return diameter;
     }
 
@@ -22,23 +50,27 @@ public class Sphere
         this.diameter = diameter;
     }
 
-    public double getRadius(int diameter)
+    public float getRadius(int diameter)
     {
-        return (double) diameter / 2;
+        this.radius = (float) diameter / 2;
+        return radius;
     }
 
-    public double getSurfaceArea(double radius)
+    public double getSurfaceArea(float radius)
     {
+        this.radius = radius;
         return 4 * Math.PI * this.radius * this.radius;
     }
-    public double getVolume(double radius)
+    public double getVolume(float radius)
     {
+        this.radius = radius;
         return (4 * Math.PI * this.radius * this.radius * this.radius) / 3;
     }
 
     @Override
     public String toString()
     {
-        return "The sphere has a radius of " + getRadius(diameter) + " a surface area of " + getSurfaceArea(radius) + " and a volume of " + getVolume(radius);
+        return "The sphere has a diameter of " + getDiameter() + ", a radius of " + getRadius(diameter) +
+                ", a surface area of " + getSurfaceArea(radius) + " and a volume of " + getVolume(radius);
     }
 }

@@ -39,7 +39,7 @@ The sphere has a diameter of 5, a radius of 2.5, a surface area of 78.5398163397
 
 Would you like to add to (add) or view (view) your bookshelf? (q to quit) 
 add
-Enter Book title: The lord of the Rings
+Enter Book title: The Lord of the Rings
 Enter Book author: J.R.R Tolkein
 Enter Book Publisher: Allen & Unwin
 Enter Book Copyright Date: 1954
@@ -58,27 +58,6 @@ Title				The Lord of the Rings
 Author				J.R.R Tolkien
 Publisher			Allen & Unwin
 Copyright date                  1954
-
------------------------------------------------
-
-Title				The Colour of Magic
-Author				Terry Pratchett
-Publisher			Penguin
-Copyright date		        1983
-
------------------------------------------------
-
-Title				The Hitchhiker's Guide to the Galaxy
-Author				Douglas Adams
-Publisher			Weidenfeld & Nicolson
-Copyright date		        1995
-
------------------------------------------------
-
-Title				The lord of the Rings
-Author				J.R.R Tolkein
-Publisher			Allen & Unwin
-Copyright date		        1954
 
 -----------------------------------------------
 

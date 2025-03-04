@@ -72,7 +72,7 @@ public class Bulb
     @Override
     public String toString()
     {
-        return  getLocation() + ", " + getBrightness() + ", " + getColour() + ", " + getBulbStatus() +"\n";
+        return  getLocation() + "\t\t" + getBrightness() + "\t\t\t" + getColour() + "\t" + getBulbStatus();
 
     }
 

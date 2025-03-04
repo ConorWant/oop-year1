@@ -139,6 +139,15 @@ Enter a number to choose an option:
 ---
 
 4 -
+```
+Adams balance after deposit: 575.25
+Adams balance after withdrawal: 93.75
+
+72354	Ted Murphy	$72.13
+69713	Angelica Adams	$97.03
+93757	Edward Demsey	$796.25
+93757	David Murphy	$0.00
+```
 
 ---
 

@@ -4,7 +4,7 @@
 
 1 Sphere   ${\color{blue}-- completed}$\
 2 Books               ${\color{blue}-- completed}$\
-3 Bulb   ${\color{green}-- todo}$\
+3 Bulb   ${\color{blue}-- completed}$\
 4 Account  ${\color{green}-- todo}$\
 5 Cards ${\color{green}-- todo}$
 
@@ -75,6 +75,66 @@ q
 ---
 
 3 -
+```
+/home/conor/.jdks/openjdk-23.0.2/bin/java -javaagent:/home/conor/.local/share/JetBrains/Toolbox/apps/intellij-idea-ultimate/lib/idea_rt.jar=35109:/home/conor/.local/share/JetBrains/Toolbox/apps/intellij-idea-ultimate/bin -Dfile.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 -classpath /home/conor/IdeaProjects/oop-portfolio-2025-Conor-95/out/production/oop-portfolio-2025-Conor-95:/home/conor/IdeaProjects/oop-portfolio-2025-Conor-95/jar/LBUGraphics.jar week5.Lights
+-----------------------------------------
+ Welcome to the your lightbulb controls!
+-----------------------------------------
+
+Enter a number to choose an option:
+1: Add a new bulb
+2: Turn a bulb on
+3: Turn a bulb off
+4: Check status of all bulbs
+5: Quit
+1
+Please enter bulb location
+Kitchen
+Enter your desired brightness
+85
+Enter your desired colour
+Green
+Enter a number to choose an option:
+1: Add a new bulb
+2: Turn a bulb on
+3: Turn a bulb off
+4: Check status of all bulbs
+5: Quit
+1
+Please enter bulb location
+Bedroom
+Enter your desired brightness
+45
+Enter your desired colour
+White
+Enter a number to choose an option:
+1: Add a new bulb
+2: Turn a bulb on
+3: Turn a bulb off
+4: Check status of all bulbs
+5: Quit
+2
+Which bulb would you like to turn on?
+1
+Enter a number to choose an option:
+1: Add a new bulb
+2: Turn a bulb on
+3: Turn a bulb off
+4: Check status of all bulbs
+5: Quit
+4
+Bulb	Colour		Brightness	Colour	Status
+Bulb 1	Kitchen		85			Green	On
+Bulb 2	Bedroom		45			White	Off
+Enter a number to choose an option:
+1: Add a new bulb
+2: Turn a bulb on
+3: Turn a bulb off
+4: Check status of all bulbs
+5: Quit
+5
+
+```
 
 ---
 

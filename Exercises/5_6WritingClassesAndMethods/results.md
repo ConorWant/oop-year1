@@ -5,7 +5,7 @@
 1 Sphere   ${\color{blue}-- completed}$\
 2 Books               ${\color{blue}-- completed}$\
 3 Bulb   ${\color{blue}-- completed}$\
-4 Account  ${\color{green}-- todo}$\
+4 Account  ${\color{blue}-- completed}$\
 5 Cards ${\color{green}-- todo}$
 
 Please replace ${\color{green}-- todo}$ with ${\color{blue}-- completed}$ once done.

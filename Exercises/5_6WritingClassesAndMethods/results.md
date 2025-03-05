@@ -6,7 +6,7 @@
 2 Books               ${\color{blue}-- completed}$\
 3 Bulb   ${\color{blue}-- completed}$\
 4 Account  ${\color{blue}-- completed}$\
-5 Cards ${\color{green}-- todo}$
+5 Cards ${\color{blue}-- completed}$
 
 Please replace ${\color{green}-- todo}$ with ${\color{blue}-- completed}$ once done.
 
@@ -152,5 +152,16 @@ Adams balance after withdrawal: 93.75
 ---
 
 5 -
+```
+////////////////////
+  Five card Dealer
+////////////////////
+
+Card 1: Queen of Diamonds
+Card 2: Two of Diamonds
+Card 3: Two of Clubs
+Card 4: Eight of Diamonds
+Card 5: Eight of Hearts
+```
 
 ---

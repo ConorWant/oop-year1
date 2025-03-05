@@ -6,19 +6,29 @@ public class TurtleGraphics extends LBUGraphics
 {
     public TurtleGraphics()
     {
-        JFrame MainFrame = new JFrame();                //create a frame to display the turtle panel on
-        MainFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); //Make sure the app exits when closed
-        MainFrame.setLayout(new FlowLayout());  //not strictly necessary
-        MainFrame.add(this);                                    //"this" is this object that extends turtle graphics so we are adding a turtle graphics panel to the frame
-        MainFrame.pack();                                               //set the frame to a size we can see
-        MainFrame.setVisible(true);                             //now display it
-        about();                                                                //call the LBUGraphics about method to display version information.
+        JFrame MainFrame = new JFrame();
+        MainFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        MainFrame.setLayout(new FlowLayout());
+        MainFrame.add(this);
+        MainFrame.pack();
+        MainFrame.setVisible(true);
     }
 
 
     @Override
     public void processCommand(String command)
     {
+
+
+        switch (command.toLowerCase())
+        {
+            case "about" -> about();
+            case "penup" -> drawOff();
+            case "pendown" -> drawOn();
+            case "left" -> left();
+            case "right" -> right();
+
+        }
 
     }
 }

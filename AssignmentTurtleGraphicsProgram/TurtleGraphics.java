@@ -7,8 +7,15 @@ public class TurtleGraphics extends LBUGraphics
 
     private final String[] VALID_COMMANDS =
             {
-                "about", "black", "clear", "green", "left", "move", "pendown", "penup",
-                    "red", "reset","reverse", "right", "white",
+                "about", "black", "blue", "clear", "cyan", "gray", "green",  "magenta",
+                    "left", "move", "orange", "pendown", "penup", "pink",
+                    "red", "reset", "reverse", "right", "white", "yellow"
+            };
+
+    private final String[] COLOURS =
+            {
+                    "black", "blue", "cyan", "gray", "green", "magenta", "orange",
+                    "pink", "red", "white", "yellow"
             };
 
     public TurtleGraphics()
@@ -23,7 +30,7 @@ public class TurtleGraphics extends LBUGraphics
 
     private void doAboutCommand(String[] commands)
     {
-        if (commands.length > 1)
+        if (hasParameters(commands))
         {
             displayMessage("About command has 0 parameters");
         }
@@ -31,29 +38,54 @@ public class TurtleGraphics extends LBUGraphics
             about();
     }
 
-    private void doBlackCommand(String[] commands)
+    private void doColourCommand(String[] commands)
     {
-        if (commands.length > 1)
+
+        if (hasParameters(commands))
         {
-            displayMessage("Black command has 0 parameters");
+            displayMessage( commands[0] + "command has 0 parameters");
         }
         else
-            setPenColour(Color.black);
+            switch (commands[0])
+            {
+                case "black" -> setPenColour(Color.black);
+                case "blue" -> setPenColour(Color.blue);
+                case "cyan" -> setPenColour(Color.cyan);
+                case "gray" -> setPenColour(Color.gray);
+                case "green" -> setPenColour(Color.green);
+                case "magenta" -> setPenColour(Color.magenta);
+                case "orange" -> setPenColour(Color.orange);
+                case "pink" -> setPenColour(Color.pink);
+                case "red" -> setPenColour(Color.red);
+                case "white" -> setPenColour(Color.white);
+                case "yellow" -> setPenColour(Color.yellow);
+                default -> displayMessage("Unknown colour: " + commands[0]);
+            }
     }
 
-    private void doForwardCommand(String[] commands)
+    private void doClearCommand(String[] commands)
     {
-        if (commands.length != 2)
+        if (hasParameters(commands))
         {
-            displayMessage("Move command must have 1 parameter");
+            displayMessage("Clear command has 0 parameters");
         }
         else
-            forward(commands[1]);
+            clear();
+    }
+
+    private void doDrawOffCommand(String[] commands)
+    {
+        if (hasParameters(commands))
+        {
+            displayMessage("Penup command has 0 parameters");
+        }
+        else
+            drawOff();
     }
 
     private void doDrawOnCommand(String[] commands)
     {
-        if (commands.length > 1)
+        if (hasParameters(commands))
         {
             displayMessage("Pendown command has 0 parameters");
         }
@@ -61,15 +93,78 @@ public class TurtleGraphics extends LBUGraphics
             drawOn();
     }
 
-    private void doWhiteCommand(String[] commands)
+    private void doForwardCommand(String[] commands)
     {
-        if (commands.length > 1)
+        if (!hasOneParameter(commands))
         {
-            displayMessage("White command has 0 parameters");
+            displayMessage("Move command must have 1 parameter");
+        }
+        else if (commands[1].contains("-"))
+        {
+            displayMessage("Move parameter must be a positive number");
         }
         else
-            setPenColour(Color.white);
+            forward(commands[1]);
     }
+
+    private void doLeftCommand(String[] commands)
+    {
+        if (!hasParameters(commands))
+        {
+            left();
+        }
+        else if (hasOneParameter(commands))
+        {
+            left(commands[1]);
+        }
+        else
+        {
+            displayMessage("Left command can have a maximum of 1 parameter");
+        }
+    }
+
+    private void doResetCommand(String[] commands)
+    {
+        if (hasParameters(commands))
+        {
+            displayMessage("Reset command has 0 parameters");
+        }
+        else
+            reset();
+    }
+
+    private void doReverseCommand(String[] commands)
+    {
+        if (!hasOneParameter(commands))
+        {
+            displayMessage("Reverse command must have 1 parameter");
+        }
+
+        else if (commands[1].contains("-"))
+        {
+            displayMessage("Reverse parameter must be a positive number");
+        }
+        else
+            forward("-" + commands[1]);
+    }
+
+
+    private void doRightCommand(String[] commands)
+    {
+        if (!hasParameters(commands))
+        {
+            right();
+        }
+        else if (hasOneParameter(commands))
+        {
+            right(commands[1]);
+        }
+        else
+        {
+            displayMessage("Right command can have a maximum of 1 parameter");
+        }
+    }
+
     private boolean isCommandValid(String command)
     {
         for (String validCommand : VALID_COMMANDS)
@@ -80,6 +175,30 @@ public class TurtleGraphics extends LBUGraphics
         return false;
     }
 
+    private boolean isInStringArray(String[] array, String checkValue)
+    {
+        boolean found = false;
+        for (String s : array)
+        {
+            if (s.equals(checkValue))
+            {
+                found = true;
+                break;
+            }
+        }
+        return found;
+    }
+
+    public boolean hasParameters(String[] commands)
+    {
+        return commands.length > 1;
+    }
+
+    public boolean hasOneParameter(String[] commands)
+    {
+        return commands.length == 2;
+    }
+
 
     public void processCommand(String command)
     {
@@ -88,26 +207,25 @@ public class TurtleGraphics extends LBUGraphics
         if (!isCommandValid(commands[0]))
         {
             displayMessage(commands[0] + " is not a valid command.");
-            return;
         }
-
-        switch (commands[0])
-        {
-            case "about" -> doAboutCommand(commands);
-            case "black" -> doBlackCommand(commands);
-            /*case "clear" ->;
-            case "green" ->;
-            case "left" ->;*/
-            case "move" -> doForwardCommand(commands);
-            case "pendown" -> doDrawOnCommand(commands);
-            /*case "penup" ->;
-            case "red" ->;
-            case "reset" ->;
-            case "reverse" ->;
-            case "right" ->;*/
-            case "white" -> doWhiteCommand(commands);
-            default -> displayMessage(commands[0] + ": Not yet implemented");
-        }
+        else if (isInStringArray(COLOURS, commands[0]))
+            {
+                doColourCommand(commands);
+            }
+        else
+            switch (commands[0])
+            {
+                case "about" -> doAboutCommand(commands);
+                case "clear" -> doClearCommand(commands);
+                case "left" -> doLeftCommand(commands);
+                case "move" -> doForwardCommand(commands);
+                case "pendown" -> doDrawOnCommand(commands);
+                case "penup" -> doDrawOffCommand(commands);
+                case "reset" -> doResetCommand(commands);
+                case "reverse" ->doReverseCommand(commands);
+                case "right" -> doRightCommand(commands);
+                default -> displayMessage(commands[0] + ": Not yet implemented");
+            }
 
     }
 

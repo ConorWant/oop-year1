@@ -5,7 +5,7 @@ import java.util.Scanner;
 
 public class Doctor extends Employee
 {
-    private static final String[] DOCTOR_SPECIALITIES = {"Neurology", "Pediatrics", "GP", "Oncology"};
+    private static final String[] DOCTOR_SPECIALITIES = {"neurology", "pediatrics", "gp", "oncology"};
 
     public Doctor()
     {
@@ -21,7 +21,7 @@ public class Doctor extends Employee
     @Override
     public void setSpeciality(String speciality)
     {
-        if (Arrays.stream(DOCTOR_SPECIALITIES).anyMatch(speciality::equals))
+        if (Arrays.stream(DOCTOR_SPECIALITIES).anyMatch(speciality.toLowerCase()::equals))
         {
             this.speciality = speciality;
         }

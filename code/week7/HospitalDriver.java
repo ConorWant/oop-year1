@@ -1,54 +1,74 @@
 package week7;
 
+import java.util.ArrayList;
 import java.util.Scanner;
 
 public class HospitalDriver
 {
+    static ArrayList<Employee> employees = new ArrayList<>();
+
     public static void main(String[] args)
     {
         System.out.println("Hospital employee creator");
         Scanner sc = new Scanner(System.in);
-        System.out.println("Which category of employee do you want to create?");
-        String category = sc.nextLine();
 
-        switch (category)
+        boolean done = true;
+        while(done)
         {
-            case "Doctor":
-                Doctor doctor = new Doctor();
-                doctor.createEmployee();
-                break;
+            System.out.println("Which category of employee do you want to create? (q to quit)");
+            String category = sc.nextLine();
+            category = category.toLowerCase();
+            switch (category)
+            {
+                case "doctor":
+                    Doctor doctor = new Doctor();
+                    doctor.createEmployee();
+                    employees.add(doctor);
+                    break;
 
-            case "Nurse":
-                Nurse nurse = new Nurse();
-                nurse.createEmployee();
-                break;
+                case "nurse":
+                    Nurse nurse = new Nurse();
+                    nurse.createEmployee();
+                    employees.add(nurse);
+                    break;
 
-            case "Cleaner":
-                Cleaner cleaner = new Cleaner();
-                cleaner.createEmployee();
-                break;
+                case "cleaner":
+                    Cleaner cleaner = new Cleaner();
+                    cleaner.createEmployee();
+                    employees.add(cleaner);
+                    break;
 
-            case "Porter":
-                Porter porter = new Porter();
-                porter.createEmployee();
-                break;
+                case "porter":
+                    Porter porter = new Porter();
+                    porter.createEmployee();
+                    employees.add(porter);
+                    break;
 
-            case "Cook":
-                Cook cook = new Cook();
-                cook.createEmployee();
-                break;
+                case "cook":
+                    Cook cook = new Cook();
+                    cook.createEmployee();
+                    employees.add(cook);
+                    break;
 
-            case "Receptionist":
-                Receptionist receptionist = new Receptionist();
-                receptionist.createEmployee();
-                break;
+                case "receptionist":
+                    Receptionist receptionist = new Receptionist();
+                    receptionist.createEmployee();
+                    employees.add(receptionist);
+                    break;
 
-            default:
-                System.out.println("Invalid category");
-                break;
+                case "q":
+                    for (Employee employee : employees)
+                    {
+                        System.out.println(employee);
+                    }
+                    done = false;
+                    break;
+
+                default:
+                    System.out.println("Invalid category");
+                    break;
+            }
+
         }
-
-
-
     }
 }

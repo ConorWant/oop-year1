@@ -1,11 +1,12 @@
 package week7;
 
 import java.util.Arrays;
+import java.util.Scanner;
 
 
 public class Receptionist extends Employee
 {
-    private static final String[] RECEPTIONIST_SPECIALITIES = {"Records", "Queries", "Appointments"};
+    private static final String[] RECEPTIONIST_SPECIALITIES = {"records", "queries", "appointments"};
 
     public Receptionist()
     {
@@ -21,7 +22,7 @@ public class Receptionist extends Employee
     @Override
     public void setSpeciality(String speciality)
     {
-        if (Arrays.stream(RECEPTIONIST_SPECIALITIES).anyMatch(speciality::equals))
+        if (Arrays.stream(RECEPTIONIST_SPECIALITIES).anyMatch(speciality.toLowerCase()::equals))
         {
             this.speciality = speciality;
         }
@@ -29,6 +30,16 @@ public class Receptionist extends Employee
         {
             System.out.println("Invalid receptionist speciality");
         }
+    }
+
+    @Override
+    public void createEmployee()
+    {
+        super.createEmployee();
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter speciality: ");
+        speciality = sc.nextLine();
+        setSpeciality(speciality);
     }
 
     @Override

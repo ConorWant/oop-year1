@@ -5,7 +5,7 @@ import java.util.Scanner;
 
 public class Cleaner extends Employee
 {
-    private static final String[] CLEANER_SPECIALITIES = {"Wards", "Toilets", "Equipment", "Hallways"};
+    private static final String[] CLEANER_SPECIALITIES = {"wards", "toilets", "equipment", "hallways"};
 
     public Cleaner()
     {
@@ -20,7 +20,7 @@ public class Cleaner extends Employee
     @Override
     public void setSpeciality(String speciality)
     {
-        if (Arrays.stream(CLEANER_SPECIALITIES).anyMatch(speciality::equals))
+        if (Arrays.stream(CLEANER_SPECIALITIES).anyMatch(speciality.toLowerCase()::equals))
         {
             this.speciality = speciality;
         }
@@ -28,6 +28,16 @@ public class Cleaner extends Employee
         {
             System.out.println("Invalid cleaner speciality");
         }
+    }
+
+    @Override
+    public void createEmployee()
+    {
+        super.createEmployee();
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter speciality: ");
+        speciality = sc.nextLine();
+        setSpeciality(speciality);
     }
 
     @Override

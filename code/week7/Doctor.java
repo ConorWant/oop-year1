@@ -1,28 +1,48 @@
 package week7;
 
+import java.util.Arrays;
 import java.util.Scanner;
 
 public class Doctor extends Employee
 {
-    private String medicalSchool;
+    private static final String[] DOCTOR_SPECIALITIES = {"Neurology", "Pediatrics", "GP", "Oncology"};
 
-    public String getMedicalSchool()
+    public Doctor()
     {
-        return medicalSchool;
     }
 
-    public void setMedicalSchool(String medicalSchool)
+
+    @Override
+    public String getSpeciality()
     {
-        this.medicalSchool = medicalSchool;
+        return speciality;
     }
 
     @Override
-    public void createEmployee(String jobTitle)
+    public void setSpeciality(String speciality)
     {
+        if (Arrays.stream(DOCTOR_SPECIALITIES).anyMatch(speciality::equals))
+        {
+            this.speciality = speciality;
+        }
+        else
+        {
+            System.out.println("Invalid doctor speciality");
+        }
+    }
+
+    @Override
+    public String toString() {
+        return "Doctor " + super.toString() + ", specialises in " + speciality;
+    }
+
+    @Override
+    public void createEmployee()
+    {
+        super.createEmployee();
         Scanner sc = new Scanner(System.in);
-        super.createEmployee(jobTitle);
-        System.out.println("Enter medical school: ");
-        String medicalSchool = sc.nextLine();
-        setMedicalSchool(medicalSchool);
+        System.out.print("Enter speciality: ");
+        speciality = sc.nextLine();
+        setSpeciality(speciality);
     }
 }

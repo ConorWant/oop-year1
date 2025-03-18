@@ -6,9 +6,12 @@ public abstract class Employee
 {
     protected String empNumber;
     protected String firstNames;
-    protected String Surname;
+    protected String surname;
     protected String speciality;
 
+    public Employee()
+    {
+    }
 
     public String getEmpNumber()
     {
@@ -32,25 +35,20 @@ public abstract class Employee
 
     public String getSurname()
     {
-        return Surname;
+        return surname;
     }
 
     public void setSurname(String surname)
     {
-        Surname = surname;
+        this.surname = surname;
     }
 
-    public String getSpeciality()
-    {
-        return speciality;
-    }
+    abstract public String getSpeciality();
 
-    public void setSpeciality(String speciality)
-    {
-        this.speciality = speciality;
-    }
+    abstract public void setSpeciality(String speciality);
 
-    public void createEmployee(String jobTitle)
+
+    public void createEmployee()
     {
      Scanner sc = new Scanner(System.in);
      System.out.print("Enter employee number: ");
@@ -58,13 +56,15 @@ public abstract class Employee
      System.out.print("Enter first name: ");
      firstNames = sc.nextLine();
      System.out.print("Enter surname: ");
-     Surname = sc.nextLine();
-     System.out.print("Enter speciality: ");
-     speciality = sc.nextLine();
+     surname = sc.nextLine();
      setEmpNumber(empNumber);
      setFirstNames(firstNames);
-     setSurname(Surname);
-     setSpeciality(speciality);
+     setSurname(surname);
+    }
 
+
+    @Override
+    public String toString() {
+        return getFirstNames() + " " + getSurname() + ", employee number: " + getEmpNumber();
     }
 }

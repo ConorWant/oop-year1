@@ -1,14 +1,13 @@
-package week7;
+package week7.hospital;
 
 import java.util.Arrays;
 import java.util.Scanner;
 
 
-public class Porter extends Employee
+public class Nurse extends Employee
 {
-    private static final String[] PORTER_SPECIALITIES = {"transport", "communication", "maintenance"};
-
-    public Porter()
+    private static final String[] NURSE_SPECIALITIES = {"practitioner", "obstetrics", "trauma", "midwife"};
+    public Nurse()
     {
     }
 
@@ -21,15 +20,16 @@ public class Porter extends Employee
     @Override
     public void setSpeciality(String speciality)
     {
-        if (Arrays.stream(PORTER_SPECIALITIES).anyMatch(speciality.toLowerCase()::equals))
+        if (Arrays.stream(NURSE_SPECIALITIES).anyMatch(speciality.toLowerCase()::equals))
         {
             this.speciality = speciality;
         }
         else
         {
-            System.out.println("Invalid porter speciality");
+            System.out.println("Invalid nurse speciality");
         }
     }
+
     @Override
     public void createEmployee()
     {
@@ -42,6 +42,6 @@ public class Porter extends Employee
 
     @Override
     public String toString() {
-        return "Porter " + super.toString() + ", specialises in " + speciality;
+        return "Nurse " + super.toString() + ", specialises in " + speciality;
     }
 }

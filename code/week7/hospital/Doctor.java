@@ -1,4 +1,4 @@
-package week7;
+package week7.hospital;
 
 import java.util.Arrays;
 import java.util.Scanner;

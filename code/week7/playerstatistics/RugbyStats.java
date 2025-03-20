@@ -54,7 +54,7 @@ public class RugbyStats extends PlayerStats
     @Override
     public double averagePoints()
     {
-        return (double) (triesScored * 5 + conversionsScored * 2 + penaltiesScored * 3 + dropGoalsScored * 3) / getMatchesPlayed();
+        return (double) (getTriesScored() * 5 + getConversionsScored() * 2 + getPenaltiesScored() * 3 + getDropGoalsScored() * 3) / getMatchesPlayed();
     }
 
     @Override

@@ -3,7 +3,7 @@
 **to be committed by 24th March**
 
 1 Hospital   ${\color{blue}-- completed}$\
-2 Player Statistics               ${\color{green}-- todo}$
+2 Player Statistics               ${\color{blue}-- completed}$$
 
 Please replace ${\color{green}-- todo}$ with ${\color{blue}-- completed}$ once done.
 
@@ -42,6 +42,19 @@ Cook Dee Reynolds, employee number: 003, specialises in Breakfast
 ---
 
 2 -
+```
+Rugby Stats
+Name			Height		Weight		Age		Average Score
+Conor Barron	1.8			105			29		2.9
+
+Cricket Stats
+Name			Height		Weight		Age		Average Score
+Conor Barron	1.8			105			29		44.67 runs 3 outs
+
+Golf Stats
+Name			Height		Weight		Age		Average Score
+Conor Barron	1.8			105			29		6 over par
+```
 
 ---
 

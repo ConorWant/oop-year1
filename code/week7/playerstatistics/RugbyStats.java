@@ -1,5 +1,7 @@
 package week7.playerstatistics;
 
+import java.text.DecimalFormat;
+
 public class RugbyStats extends PlayerStats
 {
     private int triesScored;
@@ -52,14 +54,16 @@ public class RugbyStats extends PlayerStats
     }
 
     @Override
-    public double averagePoints()
+    public String averagePoints()
     {
-        return (double) (getTriesScored() * 5 + getConversionsScored() * 2 + getPenaltiesScored() * 3 + getDropGoalsScored() * 3) / getMatchesPlayed();
+        DecimalFormat df = new DecimalFormat("#.##");
+        return df.format((double) (getTriesScored() * 5 + getConversionsScored() * 2 + getPenaltiesScored() * 3 +
+                getDropGoalsScored() * 3) / getMatchesPlayed());
     }
 
     @Override
     public String toString()
     {
-        return super.toString() + " and scores an average of " + averagePoints() + " points per rugby match";
+        return "Rugby Stats\n" + super.toString() +  averagePoints() + "\n";
     }
 }

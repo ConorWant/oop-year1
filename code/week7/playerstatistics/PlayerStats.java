@@ -9,7 +9,7 @@ abstract public class PlayerStats
     private String lastName;
     private int matchesPlayed;
 
-    abstract public double averagePoints();
+    abstract public String averagePoints();
 
     public int getMatchesPlayed()
     {
@@ -75,11 +75,11 @@ abstract public class PlayerStats
         this.lastName = lastName;
     }
 
-
     @Override
     public String toString()
     {
-        return getFirstName() + " " + getLastName() + " is " + getAge() + " years old, " + getHeight() + " meters tall"
-                + " and weighs " + getWeight() + " kilograms";
+        return "Name\t\t\tHeight\t\tWeight\t\tAge\t\tAverage Score\n" +
+                getFirstName() + " " + getLastName() + "\t" + getHeight() + "\t\t\t" + getWeight() + "\t\t\t" + getAge() +"\t\t";
+
     }
 }

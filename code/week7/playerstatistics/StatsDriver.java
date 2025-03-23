@@ -4,16 +4,16 @@ public class StatsDriver
 {
     public static void main(String[] args)
     {
-        RugbyStats stats = new RugbyStats();
-        stats.setFirstName("Conor");
-        stats.setLastName("Barron");
-        stats.setAge(29);
-        stats.setHeight(1.8);
-        stats.setWeight(105);
-        stats.setMatchesPlayed(10);
-        stats.setTriesScored(5);
-        stats.setConversionsScored(2);
-        System.out.println(stats);
+        RugbyStats rugby = new RugbyStats();
+        rugby.setFirstName("Conor");
+        rugby.setLastName("Barron");
+        rugby.setAge(29);
+        rugby.setHeight(1.8);
+        rugby.setWeight(105);
+        rugby.setMatchesPlayed(10);
+        rugby.setTriesScored(5);
+        rugby.setConversionsScored(2);
+        System.out.println(rugby);
 
         CricketStats cricket = new CricketStats();
         cricket.setFirstName("Conor");
@@ -27,5 +27,17 @@ public class StatsDriver
         cricket.setDoubles(12);
         cricket.setCaughtOuts(3);
         System.out.println(cricket);
+
+        GolfStats golf = new GolfStats();
+        golf.setFirstName("Conor");
+        golf.setLastName("Barron");
+        golf.setAge(29);
+        golf.setHeight(1.8);
+        golf.setWeight(105);
+        golf.setMatchesPlayed(112);
+        golf.setHandicap(13);
+        golf.setRoundsWon(34);
+        golf.setAverageScore(6);
+        System.out.println(golf);
     }
 }

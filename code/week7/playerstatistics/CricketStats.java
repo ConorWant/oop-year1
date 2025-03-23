@@ -1,5 +1,7 @@
 package week7.playerstatistics;
 
+import java.text.DecimalFormat;
+
 public class CricketStats extends PlayerStats
 {
     private int sixes;
@@ -73,15 +75,16 @@ public class CricketStats extends PlayerStats
     }
 
     @Override
-    public double averagePoints()
+    public String averagePoints()
     {
-        return (double) (getSixes() * 6 + getFours() * 4 + getSingles() + getDoubles() * 2 +
-                getTriples() * 3) / getMatchesPlayed();
+        DecimalFormat df = new DecimalFormat("#.##");
+        return df.format((double) (getSixes() * 6 + getFours() * 4 + getSingles() + getDoubles() * 2 +
+                getTriples() * 3) / getMatchesPlayed());
     }
 
     @Override
     public String toString()
     {
-        return super.toString() + ", scores an average of " + averagePoints() + " runs per match and has caught " + getCaughtOuts() + " outs";
+        return "Cricket Stats\n" + super.toString() + averagePoints() + " runs " + getCaughtOuts() + " outs\n";
     }
 }

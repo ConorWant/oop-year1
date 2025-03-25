@@ -10,4 +10,4 @@ Modify the Firm example from the examples such that all employees can be given v
 
 ***2) Firm Vacation (PP4)***
 
-Create a class called Password that implements the Encryptable interface from the examples. Then create a main driver that instantiates a Secret object and a Password object, using the same reference variable, and exercise their methods. Use any type of encryption for Password, other than the Caesar cipher used by Secret.
+Create a class called Password that implements the week8.encryptable.Encryptable interface from the examples. Then create a main driver that instantiates a Secret object and a Password object, using the same reference variable, and exercise their methods. Use any type of encryption for Password, other than the Caesar cipher used by Secret.

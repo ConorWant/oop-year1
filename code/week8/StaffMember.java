@@ -1,4 +1,4 @@
-//********************************************************************
+package week8;//********************************************************************
 //  StaffMember.java       Java Foundations
 //
 //  Represents a generic staff member.
@@ -39,4 +39,9 @@ abstract public class StaffMember
    //  employee.
    //-----------------------------------------------------------------
    public abstract double pay();
+   public abstract int totalHoliday();
+   public abstract int usedHoliday();
+   public abstract int currentHoliday();
+   public abstract String holiday();
+
 }

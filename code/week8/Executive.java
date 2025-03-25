@@ -1,4 +1,4 @@
-//********************************************************************
+package week8;//********************************************************************
 //  Executive.java       Java Foundations
 //
 //  Represents an executive staff member, who can earn a bonus.
@@ -13,9 +13,9 @@ public class Executive extends Employee
    //  information.
    //-----------------------------------------------------------------
    public Executive(String eName, String eAddress, String ePhone,
-                     String socSecNumber, double rate)
+                     String socSecNumber, double rate, int totalHoliday, int usedHoliday)
    {
-      super(eName, eAddress, ePhone, socSecNumber, rate);
+      super(eName, eAddress, ePhone, socSecNumber, rate, totalHoliday, usedHoliday);
 
       bonus = 0;  // bonus has yet to be awarded
    }

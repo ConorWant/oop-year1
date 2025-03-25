@@ -1,4 +1,4 @@
-//********************************************************************
+package week8;//********************************************************************
 //  Volunteer.java       Java Foundations
 //
 //  Represents a staff member that works as a volunteer.
@@ -21,5 +21,21 @@ public class Volunteer extends StaffMember
    public double pay()
    {
       return 0.0;
+   }
+   public int totalHoliday() { return 0;}
+
+   public int usedHoliday()
+   {
+      return 0;
+   }
+
+   public int currentHoliday()
+   {
+      return 0;
+   }
+
+   public String holiday()
+   {
+      return "Name: " + name + "\nVolunteers don't accrue holiday";
    }
 }

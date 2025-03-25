@@ -1,4 +1,4 @@
-//********************************************************************
+package week8;//********************************************************************
 //  Hourly.java       Java Foundations
 //
 //  Represents an employee that gets paid by the hour.
@@ -13,9 +13,9 @@ public class Hourly extends Employee
    //  information.
    //-----------------------------------------------------------------
    public Hourly(String eName, String eAddress, String ePhone,
-                  String socSecNumber, double rate)
+                  String socSecNumber, double rate, int totalHoliday, int usedHoliday)
    {
-      super(eName, eAddress, ePhone, socSecNumber, rate);
+      super(eName, eAddress, ePhone, socSecNumber, rate, totalHoliday, usedHoliday);
 
       hoursWorked = 0;
    }

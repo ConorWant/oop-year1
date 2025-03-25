@@ -2,8 +2,8 @@
 
 **to be committed by 31st March**
 
-1 Firm Vacation   ${\color{green}-- todo}$\
-2 Firm Vacation               ${\color{green}-- todo}$
+1 Firm Vacation   ${\color{blue}-- completed}$$\
+2 Firm Vacation               ${\color{blue}-- completed}$$
 
 Please replace ${\color{green}-- todo}$ with ${\color{blue}-- completed}$ once done.
 
@@ -81,5 +81,14 @@ Volunteers don't accrue holiday
 ---
 
 2 -
+```
+Encrypted Password: [ixW{tTx\mvp|
+Unencrypted Password: TheColourOfMagic
+
+It's a Secret...Shh
+V-y|r-purrr
+I love cheese
+
+```
 
 ---

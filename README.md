@@ -60,10 +60,10 @@ results for each exercise must also be documented in results.md is the relevant 
 
 **9 Further Arrays**\
 **committed by 7th April**\
-1 Histogram             -- to do\
-2 L&L Bank Accounts     -- to do\
-3 Post Codes            -- to do\
-4 Quiz Time             -- to do
+1 Histogram             -- completed ontime\
+2 L&L Bank Accounts     -- completed ontime\
+3 Post Codes            -- completed ontime\
+4 Quiz Time             -- completed ontime
 
 **Turtle Graphics Assignment**\
 **committed by 5th May 10am**\

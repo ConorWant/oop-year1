@@ -1,4 +1,4 @@
-package lab.firmvacation;//********************************************************************
+package lab.polymorphism;//********************************************************************
 //  Volunteer.java       Java Foundations
 //
 //  Represents a staff member that works as a volunteer.

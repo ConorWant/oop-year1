@@ -1,4 +1,4 @@
-package lab.firmvacation;//********************************************************************
+package lab.polymorphism;//********************************************************************
 //  Employee.java       Java Foundations
 //
 //  Represents a general paid employee.

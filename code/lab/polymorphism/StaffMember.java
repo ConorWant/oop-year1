@@ -1,4 +1,4 @@
-package lab.firmvacation;//********************************************************************
+package lab.polymorphism;//********************************************************************
 //  StaffMember.java       Java Foundations
 //
 //  Represents a generic staff member.

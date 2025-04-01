@@ -1,4 +1,4 @@
-package lab.firmvacation;//********************************************************************
+package lab.polymorphism;//********************************************************************
 //  Firm.java       Java Foundations
 //
 //  Demonstrates polymorphism via inheritance.

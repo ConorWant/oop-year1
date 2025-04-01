@@ -1,4 +1,4 @@
-package lab.firmvacation;//********************************************************************
+package lab.polymorphism;//********************************************************************
 //  Hourly.java       Java Foundations
 //
 //  Represents an employee that gets paid by the hour.

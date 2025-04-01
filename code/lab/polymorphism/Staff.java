@@ -1,4 +1,4 @@
-package lab.firmvacation;//********************************************************************
+package lab.polymorphism;//********************************************************************
 //  Staff.java       Java Foundations
 //
 //  Represents the personnel staff of a particular business.

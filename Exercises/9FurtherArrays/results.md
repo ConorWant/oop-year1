@@ -4,7 +4,7 @@
 
 1 Histogram   ${\color{blue}-- completed}$\
 2 LL Bank Accounts               ${\color{blue}-- completed}$\
-3 Post Codes   ${\color{green}-- todo}$\
+3 Post Codes   ${\color{blue}-- completed}$\
 4 Quiz Time  ${\color{green}-- todo}$
 
 Please replace ${\color{green}-- todo}$ with ${\color{blue}-- completed}$ once done.
@@ -94,6 +94,36 @@ Your balance is 198858.57
 ---
 
 3 -
+```
+
+Firstname   |  Surname   |  Postcode
+
+James          Smith         SW1A 1AA
+Emily          Johnson         B1 1AA
+Michael        Williams        M1 1AE
+Sarah          Brown          EH1 1BB
+David          Taylor          G1 1DA
+Laura          White         CF10 1DD
+Robert         Harris         LS1 1UR
+Olivia         Martin         NG1 1FF
+Thomas         Lewis           L1 1HH
+Emma           Walker          S1 2PP
+Daniel         Roberts        BS1 1AA
+Jessica        Hall           NE1 1AD
+Matthew        Clarke         CV1 2AB
+Sophie         Allen         AB10 1AN
+Joshua         Wright         BT1 1BG
+Charlotte      King           DD1 1NT
+Benjamin       Scott          IV1 1HT
+Mia            Green          FK8 1HN
+Samuel         Adams          PA1 1AD
+Isabella       Turner         KY1 1BQ
+Henry          Carter         ML1 1XL
+Grace          Evans          PH1 5ND
+William        Baker          TD1 2BB
+Lily           Hughes         ZE1 0AA
+Ethan          Moore          KW1 5AA
+```
 
 ---
 

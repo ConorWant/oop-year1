@@ -5,7 +5,7 @@
 1 Histogram   ${\color{blue}-- completed}$\
 2 LL Bank Accounts               ${\color{blue}-- completed}$\
 3 Post Codes   ${\color{blue}-- completed}$\
-4 Quiz Time  ${\color{green}-- todo}$
+4 Quiz Time  ${\color{blue}-- completed}$
 
 Please replace ${\color{green}-- todo}$ with ${\color{blue}-- completed}$ once done.
 
@@ -128,6 +128,137 @@ Ethan          Moore          KW1 5AA
 ---
 
 4 -
+```
+Question 1: 
+What is the capital of France?
+Please enter your answer: 
+paris
+Correct, Well Done!
+
+Question 2: 
+Who wrote the play "Romeo and Juliet"?
+Please enter your answer: 
+William Shakespeare
+Correct, Well Done!
+
+Question 3: 
+What is the largest planet in our solar system?
+Please enter your answer: 
+Mars
+Incorrect!
+
+Question 4: 
+What is the chemical symbol for water?
+Please enter your answer: 
+H20
+Incorrect!
+
+Question 5: 
+Who painted the Mona Lisa?
+Please enter your answer: 
+Leonardo da Vinci
+Correct, Well Done!
+
+Question 6: 
+Which element has the chemical symbol O?
+Please enter your answer: 
+oxygen
+Correct, Well Done!
+
+Question 7: 
+What year did the Titanic sink?
+Please enter your answer: 
+1900
+Incorrect!
+
+Question 8: 
+Who was the first president of the United States?
+Please enter your answer: 
+George Washington
+Correct, Well Done!
+
+Question 9: 
+In which country would you find the ancient city of Petra?
+Please enter your answer: 
+Jordan
+Correct, Well Done!
+
+Question 10: 
+What is the longest river in the world?
+Please enter your answer: 
+NIle
+Incorrect!
+
+Question 11: 
+What is the main ingredient in guacamole?
+Please enter your answer: 
+Avocado
+Correct, Well Done!
+
+Question 12: 
+Who discovered gravity?
+Please enter your answer: 
+Isaac newton
+Correct, Well Done!
+
+Question 13: 
+Which planet is known as the Red Planet?
+Please enter your answer: 
+Mars
+Correct, Well Done!
+
+Question 14: 
+How many continents are there?
+Please enter your answer: 
+4
+Incorrect!
+
+Question 15: 
+In which year did World War II end?
+Please enter your answer: 
+1234
+Incorrect!
+
+Question 16: 
+Who invented the telephone?
+Please enter your answer: 
+Alexande graham Bell
+Incorrect!
+
+Question 17: 
+What is the smallest country in the world?
+Please enter your answer: 
+Vatican City
+Correct, Well Done!
+
+Question 18: 
+Who is known as the "Father of Modern Physics"?
+Please enter your answer: 
+Albert einstein
+Correct, Well Done!
+
+Question 19: 
+What is the square root of 64?
+Please enter your answer: 
+8
+Correct, Well Done!
+
+Question 20: 
+Which animal is the largest mammal in the world?
+Please enter your answer: 
+Blue Whale
+Correct, Well Done!
+
+Question 21: 
+Is this an extra question?
+Please enter your answer: 
+yes
+Correct, Well Done!
+
+***Quiz Results***
+You scored 14 out of 21
+
+```
 
 ---
 

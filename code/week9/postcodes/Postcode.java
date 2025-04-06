@@ -81,6 +81,20 @@ public class Postcode
         {
             throw new RuntimeException(e);
         }
+    }
 
+    public void displayData()
+    {
+        System.out.println("Firstname   |  Surname   |  Postcode\n");
+        for (Postcode p : postcodes)
+        {
+            System.out.format("%-13s%-10s%15s", p.getFirstname(), "  " + p.getSurname(), p.getPostcode() + "\n");
+        }
+    }
+
+    @Override
+    public String toString()
+    {
+        return getFirstname() + " " + getSurname() + " " + getPostcode();
     }
 }

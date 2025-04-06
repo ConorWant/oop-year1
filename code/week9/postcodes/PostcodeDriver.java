@@ -8,6 +8,7 @@ public class PostcodeDriver
     {
         Postcode p = new Postcode();
         p.readData("postcodedata.txt");
+        p.displayData();
 
     }
 }

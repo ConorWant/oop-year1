@@ -18,6 +18,8 @@ public class TurtleGraphics extends LBUGraphics
                     "pink", "red", "white", "yellow"
             };
 
+
+
     public TurtleGraphics()
     {
         JFrame MainFrame = new JFrame();
@@ -106,7 +108,14 @@ public class TurtleGraphics extends LBUGraphics
             displayMessage("Move parameter must be a positive number");
         }
         else
-            forward(parameter);
+            if (withinFrame(getDirection(), parameter))
+            {
+                forward(parameter);
+            }
+            else
+            {
+                displayMessage("The turtle cannot move outside the window");
+            }
     }
 
     private void doLeftCommand(String[] commands)
@@ -217,6 +226,45 @@ public class TurtleGraphics extends LBUGraphics
     {
         return commands.length == 2;
     }
+
+    public boolean withinFrame(int direction, int distance)
+    {
+        int angle;
+        int endX;
+        int endY;
+        if (direction >= 0 && direction <= 90)
+        {
+            angle = direction;
+            endX = (int) (distance * Math.cos(angle));
+            endY = (int) (distance * Math.sin(angle));
+        }
+        else if (direction > 90 && direction <= 180)
+        {
+            angle = direction - 90;
+            endX = (int) (distance * Math.sin(angle));
+            endY = (int) (distance * Math.cos(angle));
+        }
+        else if ( direction > 180 && direction <= 270)
+        {
+            angle = direction - 180;
+            endX = (int) (distance * Math.cos(angle));
+            endY = (int) (distance * Math.sin(angle));
+        }
+        else
+        {
+            angle = direction - 270;
+            endX = (int) (distance * Math.sin(angle));
+            endY = (int) (distance * Math.cos(angle));
+        }
+
+        if (endX > getWidth() || endX < 0 || endY > getHeight() || endY < 0)
+            return false;
+        else
+            return true;
+
+
+    }
+
 
 
     public void processCommand(String command)

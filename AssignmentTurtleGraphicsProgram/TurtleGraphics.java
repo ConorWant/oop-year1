@@ -98,13 +98,15 @@ public class TurtleGraphics extends LBUGraphics
         if (!hasOneParameter(commands))
         {
             displayMessage("Move command must have 1 parameter");
+            return;
         }
-        else if (commands[1].contains("-"))
+        int parameter = checkInt(commands[1]);
+        if (parameter < 0)
         {
             displayMessage("Move parameter must be a positive number");
         }
         else
-            forward(commands[1]);
+            forward(parameter);
     }
 
     private void doLeftCommand(String[] commands)
@@ -115,7 +117,8 @@ public class TurtleGraphics extends LBUGraphics
         }
         else if (hasOneParameter(commands))
         {
-            left(commands[1]);
+            int parameter = checkInt(commands[1]);
+            left(parameter);
         }
         else
         {
@@ -138,14 +141,15 @@ public class TurtleGraphics extends LBUGraphics
         if (!hasOneParameter(commands))
         {
             displayMessage("Reverse command must have 1 parameter");
+            return;
         }
-
-        else if (commands[1].contains("-"))
+        int parameter = checkInt(commands[1]);
+        if (parameter < 0)
         {
             displayMessage("Reverse parameter must be a positive number");
         }
         else
-            forward("-" + commands[1]);
+            forward(parameter*-1);
     }
 
 
@@ -157,7 +161,8 @@ public class TurtleGraphics extends LBUGraphics
         }
         else if (hasOneParameter(commands))
         {
-            right(commands[1]);
+            int parameter = checkInt(commands[1]);
+            right(parameter);
         }
         else
         {
@@ -187,6 +192,20 @@ public class TurtleGraphics extends LBUGraphics
             }
         }
         return found;
+    }
+
+    public int checkInt(String parameter)
+    {
+        int parameterInt = 0;
+        try
+        {
+            parameterInt = Integer.parseInt(parameter);
+        }
+        catch (NumberFormatException e)
+        {
+            displayMessage(("Parameter must be a positive number"));
+        }
+        return parameterInt;
     }
 
     public boolean hasParameters(String[] commands)

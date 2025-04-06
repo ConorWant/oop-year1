@@ -7,7 +7,7 @@ public class TurtleGraphics extends LBUGraphics
 
     private final String[] VALID_COMMANDS =
             {
-                "about", "black", "blue", "clear", "cyan", "gray", "green",  "magenta",
+                    "about", "black", "blue", "clear", "cyan", "gray", "green",  "magenta",
                     "left", "move", "orange", "pendown", "penup", "pink",
                     "red", "reset", "reverse", "right", "white", "yellow"
             };
@@ -228,9 +228,9 @@ public class TurtleGraphics extends LBUGraphics
             displayMessage(commands[0] + " is not a valid command.");
         }
         else if (isInStringArray(COLOURS, commands[0]))
-            {
-                doColourCommand(commands);
-            }
+        {
+            doColourCommand(commands);
+        }
         else
             switch (commands[0])
             {

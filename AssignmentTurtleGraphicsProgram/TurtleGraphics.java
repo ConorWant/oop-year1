@@ -235,26 +235,26 @@ public class TurtleGraphics extends LBUGraphics
         if (direction >= 0 && direction <= 90)
         {
             angle = direction;
-            endX = (int) (distance * Math.cos(angle));
-            endY = (int) (distance * Math.sin(angle));
+            endX = (int) (distance * Math.cos(Math.toRadians(angle))) + getxPos();
+            endY = (int) -(distance * Math.sin(Math.toRadians(angle))) + getyPos();
         }
         else if (direction > 90 && direction <= 180)
         {
             angle = direction - 90;
-            endX = (int) (distance * Math.sin(angle));
-            endY = (int) (distance * Math.cos(angle));
+            endX = (int) - (distance * Math.sin(Math.toRadians(angle))) + getxPos();
+            endY = (int) - (distance * Math.cos(Math.toRadians(angle))) + getyPos();
         }
         else if ( direction > 180 && direction <= 270)
         {
-            angle = direction - 180;
-            endX = (int) (distance * Math.cos(angle));
-            endY = (int) (distance * Math.sin(angle));
+            angle = direction;
+            endX = (int)  -(distance * Math.cos(Math.toRadians(angle))) + getxPos();
+            endY = (int) (distance * Math.sin(Math.toRadians(angle))) + getyPos();
         }
         else
         {
-            angle = direction - 270;
-            endX = (int) (distance * Math.sin(angle));
-            endY = (int) (distance * Math.cos(angle));
+            angle = direction - 90;
+            endX = (int) (distance * Math.sin(Math.toRadians(angle))) + getxPos();
+            endY = (int) (distance * Math.cos(Math.toRadians(angle))) + getyPos();
         }
 
         if (endX > getWidth() || endX < 0 || endY > getHeight() || endY < 0)

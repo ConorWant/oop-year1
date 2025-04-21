@@ -1,15 +1,18 @@
 import javax.swing.*;
 import java.awt.*;
+import java.io.*;
+
 import uk.ac.leedsbeckett.oop.LBUGraphics;
 
 public class TurtleGraphics extends LBUGraphics
 {
+    private String commandList = "";
 
     private final String[] VALID_COMMANDS =
             {
                     "about", "black", "blue", "clear", "cyan", "gray", "green",  "magenta",
-                    "left", "move", "orange", "pendown", "penup", "pink",
-                    "red", "reset", "reverse", "right", "white", "yellow"
+                    "left","load", "move", "orange", "pendown", "penup", "pink",
+                    "red", "reset", "reverse", "right", "save", "white", "yellow"
             };
 
     private final String[] COLOURS =
@@ -135,6 +138,37 @@ public class TurtleGraphics extends LBUGraphics
         }
     }
 
+    private void doLoadCommand(String[] commands)
+    {
+        if (hasOneParameter(commands))
+        {
+            File file = new File(commands[1] + ".txt");
+            FileReader fileReader = null;
+            try
+            {
+                fileReader = new FileReader(file);
+                BufferedReader bufferedReader = new BufferedReader(fileReader);
+                String line;
+                while((line = bufferedReader.readLine()) != null)
+                {
+                    if (!line.equals("load"))
+                    {
+                        processCommand(line);
+                    }
+
+                }
+                displayMessage(commands[1] + ".txt loaded successfully");
+            } catch (IOException e)
+            {
+                displayMessage("Error loading file");
+            }
+        }
+        else
+        {
+            displayMessage("Please enter a file name");
+        }
+    }
+
     private void doResetCommand(String[] commands)
     {
         if (hasParameters(commands))
@@ -176,6 +210,28 @@ public class TurtleGraphics extends LBUGraphics
         else
         {
             displayMessage("Right command can have a maximum of 1 parameter");
+        }
+    }
+
+    private void doSaveCommand(String[] commands)
+    {
+        if (hasOneParameter(commands))
+        {
+            try
+            {
+                FileWriter file = new FileWriter(commands[1] + ".txt");
+                BufferedWriter bufferedWriter = new BufferedWriter(file);
+                bufferedWriter.write(commandList);
+                bufferedWriter.close();
+                displayMessage(commands[1] + ".txt saved successfully");
+            } catch (IOException e)
+            {
+                displayMessage("Error saving file");
+            }
+        }
+        else
+        {
+            displayMessage("Please enter a file name");
         }
     }
 
@@ -266,7 +322,7 @@ public class TurtleGraphics extends LBUGraphics
     }
 
 
-
+    @Override
     public void processCommand(String command)
     {
         String[] commands = command.split(" ");
@@ -278,22 +334,27 @@ public class TurtleGraphics extends LBUGraphics
         else if (isInStringArray(COLOURS, commands[0]))
         {
             doColourCommand(commands);
+            commandList += command + "\n";
         }
         else
+        {
             switch (commands[0])
             {
                 case "about" -> doAboutCommand(commands);
                 case "clear" -> doClearCommand(commands);
                 case "left" -> doLeftCommand(commands);
+                case "load" -> doLoadCommand(commands);
                 case "move" -> doForwardCommand(commands);
                 case "pendown" -> doDrawOnCommand(commands);
                 case "penup" -> doDrawOffCommand(commands);
                 case "reset" -> doResetCommand(commands);
-                case "reverse" ->doReverseCommand(commands);
+                case "reverse" -> doReverseCommand(commands);
                 case "right" -> doRightCommand(commands);
+                case "save" -> doSaveCommand(commands);
                 default -> displayMessage(commands[0] + ": Not yet implemented");
             }
-
+            commandList += command + "\n";
+        }
     }
 
 }

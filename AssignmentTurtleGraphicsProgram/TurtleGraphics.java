@@ -1,12 +1,20 @@
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.io.*;
+import java.util.concurrent.TimeUnit;
 
 import uk.ac.leedsbeckett.oop.LBUGraphics;
 
 public class TurtleGraphics extends LBUGraphics
 {
+    private JFrame MainFrame;
+    private JTextArea textArea;
+    private JScrollPane scrollPane;
+    private JButton button;
     private String commandList = "";
+    private JPanel panel;
 
     private final String[] VALID_COMMANDS =
             {
@@ -23,14 +31,34 @@ public class TurtleGraphics extends LBUGraphics
 
 
 
+
     public TurtleGraphics()
     {
-        JFrame MainFrame = new JFrame();
+        MainFrame = new JFrame();
+        textArea = new JTextArea( 23, 15);
+        panel = new JPanel(new BorderLayout());
+        scrollPane = new JScrollPane(textArea);
+
+        button = new JButton("Clear");
+        button.addActionListener(new ActionListener()
+        {
+            @Override
+            public void actionPerformed(ActionEvent e)
+            {
+                textArea.setText("");
+            }
+        });
+
+        panel.add(scrollPane, BorderLayout.NORTH);
+        panel.add(button, BorderLayout.SOUTH);
+
+        MainFrame.add(panel);
         MainFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         MainFrame.setLayout(new FlowLayout());
         MainFrame.add(this);
         MainFrame.pack();
         MainFrame.setVisible(true);
+
     }
 
     private void doAboutCommand(String[] commands)
@@ -40,7 +68,10 @@ public class TurtleGraphics extends LBUGraphics
             invalidCommandMessage("About command has 0 parameters");
         }
         else
+        {
+            addToCommandList(commands);
             about();
+        }
     }
 
     private void doColourCommand(String[] commands)
@@ -51,6 +82,8 @@ public class TurtleGraphics extends LBUGraphics
             invalidCommandMessage(commands[0] + "command has 0 parameters");
         }
         else
+        {
+            addToCommandList(commands);
             switch (commands[0])
             {
                 case "black" -> setPenColour(Color.black);
@@ -66,6 +99,7 @@ public class TurtleGraphics extends LBUGraphics
                 case "yellow" -> setPenColour(Color.yellow);
                 default -> invalidCommandMessage("Unknown colour: " + commands[0]);
             }
+        }
     }
 
     private void doClearCommand(String[] commands)
@@ -75,7 +109,10 @@ public class TurtleGraphics extends LBUGraphics
             invalidCommandMessage("Clear command has 0 parameters");
         }
         else
+        {
+            addToCommandList(commands);
             clear();
+        }
     }
 
     private void doDrawOffCommand(String[] commands)
@@ -85,7 +122,10 @@ public class TurtleGraphics extends LBUGraphics
             invalidCommandMessage("Penup command has 0 parameters");
         }
         else
+        {
+            addToCommandList(commands);
             drawOff();
+        }
     }
 
     private void doDrawOnCommand(String[] commands)
@@ -95,7 +135,10 @@ public class TurtleGraphics extends LBUGraphics
             invalidCommandMessage("Pendown command has 0 parameters");
         }
         else
+        {
+            addToCommandList(commands);
             drawOn();
+        }
     }
 
     private void doForwardCommand(String[] commands)
@@ -113,6 +156,7 @@ public class TurtleGraphics extends LBUGraphics
         else
             if (withinFrame(getDirection(), parameter))
             {
+                addToCommandList(commands);
                 forward(parameter);
             }
             else
@@ -125,11 +169,13 @@ public class TurtleGraphics extends LBUGraphics
     {
         if (!hasParameters(commands))
         {
+            addToCommandList(commands);
             left();
         }
         else if (hasOneParameter(commands))
         {
             int parameter = checkInt(commands[1]);
+            addToCommandList(commands);
             left(parameter);
         }
         else
@@ -162,13 +208,19 @@ public class TurtleGraphics extends LBUGraphics
                         if (!line.equals("load") && !line.equals("save"))
                         {
                             processCommand(line);
+                            TimeUnit.MILLISECONDS.sleep(500);
                         }
 
                     }
+
                     confirmationMessage(fileName + ".txt loaded successfully");
+                    addToCommandList(commands);
                 } catch (IOException e)
                 {
                     invalidCommandMessage("Error loading file");
+                } catch (InterruptedException e)
+                {
+                    throw new RuntimeException(e);
                 }
             }
             catch(NullPointerException e)
@@ -189,7 +241,10 @@ public class TurtleGraphics extends LBUGraphics
             invalidCommandMessage("Reset command has 0 parameters");
         }
         else
+        {
+            addToCommandList(commands);
             reset();
+        }
     }
 
     private void doReverseCommand(String[] commands)
@@ -205,7 +260,10 @@ public class TurtleGraphics extends LBUGraphics
             invalidCommandMessage("Reverse parameter must be a positive integer");
         }
         else
-            forward(parameter*-1);
+        {
+            addToCommandList(commands);
+            forward(parameter * -1);
+        }
     }
 
 
@@ -213,11 +271,13 @@ public class TurtleGraphics extends LBUGraphics
     {
         if (!hasParameters(commands))
         {
+            addToCommandList(commands);
             right();
         }
         else if (hasOneParameter(commands))
         {
             int parameter = checkInt(commands[1]);
+            addToCommandList(commands);
             right(parameter);
         }
         else
@@ -253,6 +313,7 @@ public class TurtleGraphics extends LBUGraphics
                     bufferedWriter.write(commandList);
                     bufferedWriter.close();
                     confirmationMessage(fileName + ".txt saved successfully");
+                    addToCommandList(commands);
                 }
 
                 catch (IOException e)
@@ -368,6 +429,14 @@ public class TurtleGraphics extends LBUGraphics
         JOptionPane.showMessageDialog(null, message);
     }
 
+    private void addToCommandList(String[] commands)
+    {
+        String command = String.join(" ", commands);
+        commandList += command + "\n";
+        textArea.append(command + "\n");
+
+    }
+
 
     @Override
     public void processCommand(String command)
@@ -400,7 +469,7 @@ public class TurtleGraphics extends LBUGraphics
                 case "save" -> doSaveCommand(commands);
                 default -> invalidCommandMessage(commands[0] + ": Not yet implemented");
             }
-            commandList += command + "\n";
+
         }
     }
 

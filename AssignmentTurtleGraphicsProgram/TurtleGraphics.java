@@ -1,8 +1,11 @@
+import javax.imageio.ImageIO;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.image.BufferedImage;
 import java.io.*;
+import java.util.Arrays;
 import java.util.concurrent.TimeUnit;
 
 import uk.ac.leedsbeckett.oop.LBUGraphics;
@@ -29,6 +32,9 @@ public class TurtleGraphics extends LBUGraphics
                     "pink", "red", "white", "yellow"
             };
 
+    private static final String[] IMAGE_EXTENSIONS = {"jpg", "jpeg", "png", "gif", "bmp"};
+    private static final String[] TEXT_EXTENSIONS = {"txt"};
+
 
 
 
@@ -45,7 +51,7 @@ public class TurtleGraphics extends LBUGraphics
             @Override
             public void actionPerformed(ActionEvent e)
             {
-                textArea.setText("");
+                doClearCommand(new String[]{"clear"});
             }
         });
 
@@ -110,8 +116,32 @@ public class TurtleGraphics extends LBUGraphics
         }
         else
         {
-            addToCommandList(commands);
-            clear();
+            if (!commandList.endsWith("save\n"))
+            {
+                int choice = JOptionPane.showConfirmDialog(null,
+                        "File not saved\n Would you like to save the file?",
+                        "Unsaved File", JOptionPane.YES_NO_CANCEL_OPTION);
+                switch (choice)
+                {
+                    case 0:
+                    {
+                        doSaveCommand(new String[]{"save"});
+                        doClearCommand(new String[]{"clear"});
+                        break;
+                    }
+                    case 1:
+                    {
+                        clear();
+                        break;
+                    }
+                }
+            }
+            else
+            {
+                clear();
+                textArea.setText("");
+            }
+
         }
     }
 
@@ -191,42 +221,58 @@ public class TurtleGraphics extends LBUGraphics
             try
             {
                 String fileName = JOptionPane.showInputDialog("Please enter a file name");
-                if (fileName.endsWith(".txt"))
+                String extension = fileName.split("\\.")[1];
+                if (Arrays.stream(TEXT_EXTENSIONS).anyMatch(extension::equals))
                 {
-                    fileName = fileName.substring(0, fileName.length() - 4);
-                }
 
-                File file = new File(fileName + ".txt");
-                FileReader fileReader = null;
-                try
-                {
-                    fileReader = new FileReader(file);
-                    BufferedReader bufferedReader = new BufferedReader(fileReader);
-                    String line;
-                    while ((line = bufferedReader.readLine()) != null)
+                    FileReader fileReader = null;
+                    try
                     {
-                        if (!line.equals("load") && !line.equals("save"))
+                        fileReader = new FileReader(fileName);
+                        BufferedReader bufferedReader = new BufferedReader(fileReader);
+                        String line;
+                        while ((line = bufferedReader.readLine()) != null)
                         {
-                            processCommand(line);
-                            TimeUnit.MILLISECONDS.sleep(500);
+                            if (!line.equals("load") && !line.equals("save"))
+                            {
+                                processCommand(line);
+                                TimeUnit.MILLISECONDS.sleep(500);
+                            }
+
                         }
 
+                        confirmationMessage(fileName + " loaded successfully");
+                        addToCommandList(commands);
+                    } catch (IOException e)
+                    {
+                        invalidCommandMessage("Error loading file");
+                    } catch (InterruptedException e)
+                    {
+                        throw new RuntimeException(e);
                     }
+                }
+                else if (Arrays.stream(IMAGE_EXTENSIONS).anyMatch(extension::equals))
+                {
 
-                    confirmationMessage(fileName + ".txt loaded successfully");
-                    addToCommandList(commands);
-                } catch (IOException e)
-                {
-                    invalidCommandMessage("Error loading file");
-                } catch (InterruptedException e)
-                {
-                    throw new RuntimeException(e);
+                    try
+                    {
+                        BufferedImage img = ImageIO.read(new File(fileName));
+                        setBufferedImage(img);
+                    } catch (IOException e)
+                    {
+                        invalidCommandMessage("Error loading file");
+                    }
                 }
             }
             catch(NullPointerException e)
+                {
+                    confirmationMessage("Loading file cancelled");
+                }
+            catch (ArrayIndexOutOfBoundsException e)
             {
-                confirmationMessage("Loading file cancelled");
+                invalidCommandMessage("Error loading file");
             }
+
         }
         else
         {
@@ -293,39 +339,53 @@ public class TurtleGraphics extends LBUGraphics
             try
             {
                 String fileName = JOptionPane.showInputDialog("Please enter a file name");
-                if (fileName.endsWith(".txt"))
+                String extension = fileName.split("\\.")[1];
+                if (Arrays.stream(TEXT_EXTENSIONS).anyMatch(extension::equals))
                 {
-                    fileName = fileName.substring(0, fileName.length() - 4);
+                    if (fileExists(fileName)) return;
+
+                    try
+                    {
+                        FileWriter file = new FileWriter(fileName);
+                        BufferedWriter bufferedWriter = new BufferedWriter(file);
+                        bufferedWriter.write(commandList);
+                        bufferedWriter.close();
+                        confirmationMessage(fileName + " saved successfully");
+                        addToCommandList(commands);
+                    } catch (IOException e)
+                    {
+                        invalidCommandMessage("Error saving file");
+                    }
                 }
 
-                File f = new File(fileName + ".txt");
-                if (f.exists())
+                else if (Arrays.stream(IMAGE_EXTENSIONS).anyMatch(extension::equals))
                 {
-                    JOptionPane.showMessageDialog(null, "File already exists" ,
-                            "Error", JOptionPane.ERROR_MESSAGE);
-                    return;
-                }
+                    BufferedImage bufferedImage = getBufferedImage();
+                    if(fileExists(fileName)) return;
 
-                try
-                {
-                    FileWriter file = new FileWriter(fileName + ".txt");
-                    BufferedWriter bufferedWriter = new BufferedWriter(file);
-                    bufferedWriter.write(commandList);
-                    bufferedWriter.close();
-                    confirmationMessage(fileName + ".txt saved successfully");
-                    addToCommandList(commands);
-                }
+                    try
+                    {
+                        ImageIO.write(bufferedImage, "png", new File(fileName));
+                        confirmationMessage(fileName + " saved successfully");
+                        addToCommandList(commands);
+                    }
+                    catch(IOException e)
+                    {
+                        invalidCommandMessage("Error saving file");
+                    }
 
-                catch (IOException e)
+                }
+                else
                 {
-                    invalidCommandMessage("Error saving file");
+                    invalidCommandMessage("File extension not supported");
                 }
             }
 
             catch(NullPointerException e)
-            {
-                confirmationMessage("File not saved");
-            }
+                {
+                    confirmationMessage("File not saved");
+                }
+
         }
         else
         {
@@ -434,7 +494,19 @@ public class TurtleGraphics extends LBUGraphics
         String command = String.join(" ", commands);
         commandList += command + "\n";
         textArea.append(command + "\n");
+    }
 
+    private boolean fileExists(String fileName)
+    {
+        File f = new File(fileName);
+        if (f.exists())
+        {
+            JOptionPane.showMessageDialog(null, "File already exists",
+                    "Error", JOptionPane.ERROR_MESSAGE);
+            return true;
+        }
+        else
+            return false;
     }
 
 

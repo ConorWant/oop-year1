@@ -37,7 +37,7 @@ public class TurtleGraphics extends LBUGraphics
     {
         if (hasParameters(commands))
         {
-            displayMessage("About command has 0 parameters");
+            invalidCommandMessage("About command has 0 parameters");
         }
         else
             about();
@@ -48,7 +48,7 @@ public class TurtleGraphics extends LBUGraphics
 
         if (hasParameters(commands))
         {
-            displayMessage( commands[0] + "command has 0 parameters");
+            invalidCommandMessage(commands[0] + "command has 0 parameters");
         }
         else
             switch (commands[0])
@@ -64,7 +64,7 @@ public class TurtleGraphics extends LBUGraphics
                 case "red" -> setPenColour(Color.red);
                 case "white" -> setPenColour(Color.white);
                 case "yellow" -> setPenColour(Color.yellow);
-                default -> displayMessage("Unknown colour: " + commands[0]);
+                default -> invalidCommandMessage("Unknown colour: " + commands[0]);
             }
     }
 
@@ -72,7 +72,7 @@ public class TurtleGraphics extends LBUGraphics
     {
         if (hasParameters(commands))
         {
-            displayMessage("Clear command has 0 parameters");
+            invalidCommandMessage("Clear command has 0 parameters");
         }
         else
             clear();
@@ -82,7 +82,7 @@ public class TurtleGraphics extends LBUGraphics
     {
         if (hasParameters(commands))
         {
-            displayMessage("Penup command has 0 parameters");
+            invalidCommandMessage("Penup command has 0 parameters");
         }
         else
             drawOff();
@@ -92,7 +92,7 @@ public class TurtleGraphics extends LBUGraphics
     {
         if (hasParameters(commands))
         {
-            displayMessage("Pendown command has 0 parameters");
+            invalidCommandMessage("Pendown command has 0 parameters");
         }
         else
             drawOn();
@@ -102,13 +102,13 @@ public class TurtleGraphics extends LBUGraphics
     {
         if (!hasOneParameter(commands))
         {
-            displayMessage("Move command must have 1 parameter");
+            invalidCommandMessage("Move command must have 1 parameter");
             return;
         }
         int parameter = checkInt(commands[1]);
         if (parameter < 0)
         {
-            displayMessage("Move parameter must be a positive number");
+            invalidCommandMessage("Move parameter must be a positive integer");
         }
         else
             if (withinFrame(getDirection(), parameter))
@@ -117,7 +117,7 @@ public class TurtleGraphics extends LBUGraphics
             }
             else
             {
-                displayMessage("The turtle cannot move outside the window");
+                invalidCommandMessage("The turtle cannot move outside the window");
             }
     }
 
@@ -134,38 +134,51 @@ public class TurtleGraphics extends LBUGraphics
         }
         else
         {
-            displayMessage("Left command can have a maximum of 1 parameter");
+            invalidCommandMessage("Error loading file");
         }
     }
 
     private void doLoadCommand(String[] commands)
     {
-        if (hasOneParameter(commands))
+        if (!hasParameters(commands))
         {
-            File file = new File(commands[1] + ".txt");
-            FileReader fileReader = null;
             try
             {
-                fileReader = new FileReader(file);
-                BufferedReader bufferedReader = new BufferedReader(fileReader);
-                String line;
-                while((line = bufferedReader.readLine()) != null)
+                String fileName = JOptionPane.showInputDialog("Please enter a file name");
+                if (fileName.endsWith(".txt"))
                 {
-                    if (!line.equals("load"))
-                    {
-                        processCommand(line);
-                    }
-
+                    fileName = fileName.substring(0, fileName.length() - 4);
                 }
-                displayMessage(commands[1] + ".txt loaded successfully");
-            } catch (IOException e)
+
+                File file = new File(fileName + ".txt");
+                FileReader fileReader = null;
+                try
+                {
+                    fileReader = new FileReader(file);
+                    BufferedReader bufferedReader = new BufferedReader(fileReader);
+                    String line;
+                    while ((line = bufferedReader.readLine()) != null)
+                    {
+                        if (!line.equals("load") && !line.equals("save"))
+                        {
+                            processCommand(line);
+                        }
+
+                    }
+                    confirmationMessage(fileName + ".txt loaded successfully");
+                } catch (IOException e)
+                {
+                    invalidCommandMessage("Error loading file");
+                }
+            }
+            catch(NullPointerException e)
             {
-                displayMessage("Error loading file");
+                confirmationMessage("Loading file cancelled");
             }
         }
         else
         {
-            displayMessage("Please enter a file name");
+            invalidCommandMessage("Load command has 0 parameters");
         }
     }
 
@@ -173,7 +186,7 @@ public class TurtleGraphics extends LBUGraphics
     {
         if (hasParameters(commands))
         {
-            displayMessage("Reset command has 0 parameters");
+            invalidCommandMessage("Reset command has 0 parameters");
         }
         else
             reset();
@@ -183,13 +196,13 @@ public class TurtleGraphics extends LBUGraphics
     {
         if (!hasOneParameter(commands))
         {
-            displayMessage("Reverse command must have 1 parameter");
+            invalidCommandMessage("Reverse command must have 1 parameter");
             return;
         }
         int parameter = checkInt(commands[1]);
         if (parameter < 0)
         {
-            displayMessage("Reverse parameter must be a positive number");
+            invalidCommandMessage("Reverse parameter must be a positive integer");
         }
         else
             forward(parameter*-1);
@@ -209,29 +222,53 @@ public class TurtleGraphics extends LBUGraphics
         }
         else
         {
-            displayMessage("Right command can have a maximum of 1 parameter");
+            invalidCommandMessage("Right command can have a maximum of 1 parameter");
         }
     }
 
     private void doSaveCommand(String[] commands)
     {
-        if (hasOneParameter(commands))
+        if (!hasParameters(commands))
         {
             try
             {
-                FileWriter file = new FileWriter(commands[1] + ".txt");
-                BufferedWriter bufferedWriter = new BufferedWriter(file);
-                bufferedWriter.write(commandList);
-                bufferedWriter.close();
-                displayMessage(commands[1] + ".txt saved successfully");
-            } catch (IOException e)
+                String fileName = JOptionPane.showInputDialog("Please enter a file name");
+                if (fileName.endsWith(".txt"))
+                {
+                    fileName = fileName.substring(0, fileName.length() - 4);
+                }
+
+                File f = new File(fileName + ".txt");
+                if (f.exists())
+                {
+                    JOptionPane.showMessageDialog(null, "File already exists" ,
+                            "Error", JOptionPane.ERROR_MESSAGE);
+                    return;
+                }
+
+                try
+                {
+                    FileWriter file = new FileWriter(fileName + ".txt");
+                    BufferedWriter bufferedWriter = new BufferedWriter(file);
+                    bufferedWriter.write(commandList);
+                    bufferedWriter.close();
+                    confirmationMessage(fileName + ".txt saved successfully");
+                }
+
+                catch (IOException e)
+                {
+                    invalidCommandMessage("Error saving file");
+                }
+            }
+
+            catch(NullPointerException e)
             {
-                displayMessage("Error saving file");
+                confirmationMessage("File not saved");
             }
         }
         else
         {
-            displayMessage("Please enter a file name");
+            invalidCommandMessage("Save command has 0 parameters");
         }
     }
 
@@ -268,7 +305,7 @@ public class TurtleGraphics extends LBUGraphics
         }
         catch (NumberFormatException e)
         {
-            displayMessage(("Parameter must be a positive number"));
+            invalidCommandMessage("Parameter must be a positive integer");
         }
         return parameterInt;
     }
@@ -321,6 +358,16 @@ public class TurtleGraphics extends LBUGraphics
 
     }
 
+    private void invalidCommandMessage(Object message)
+    {
+        JOptionPane.showMessageDialog(null, message ,
+                "Invalid command", JOptionPane.ERROR_MESSAGE);
+    }
+    private void confirmationMessage(Object message)
+    {
+        JOptionPane.showMessageDialog(null, message);
+    }
+
 
     @Override
     public void processCommand(String command)
@@ -329,7 +376,7 @@ public class TurtleGraphics extends LBUGraphics
 
         if (!isCommandValid(commands[0]))
         {
-            displayMessage(commands[0] + " is not a valid command.");
+            invalidCommandMessage(commands[0] + " is not a valid command.");
         }
         else if (isInStringArray(COLOURS, commands[0]))
         {
@@ -351,7 +398,7 @@ public class TurtleGraphics extends LBUGraphics
                 case "reverse" -> doReverseCommand(commands);
                 case "right" -> doRightCommand(commands);
                 case "save" -> doSaveCommand(commands);
-                default -> displayMessage(commands[0] + ": Not yet implemented");
+                default -> invalidCommandMessage(commands[0] + ": Not yet implemented");
             }
             commandList += command + "\n";
         }

@@ -22,7 +22,7 @@ public class TurtleGraphics extends LBUGraphics
     private final String[] VALID_COMMANDS =
             {
                     "about", "black", "blue", "clear", "cyan", "gray", "green",  "magenta",
-                    "left","load", "move", "orange", "pendown", "penup", "pink",
+                    "left","load", "move", "orange", "pencolour", "pendown", "penup", "pink",
                     "red", "reset", "reverse", "right", "save", "square", "white", "yellow"
             };
 
@@ -280,6 +280,23 @@ public class TurtleGraphics extends LBUGraphics
         }
     }
 
+    private void doPenColourCommand(String[] commands)
+    {
+        if (hasThreeParameters(commands))
+        {
+            int parameter1 = checkInt(commands[1]);
+            int parameter2 = checkInt(commands[2]);
+            int parameter3 = checkInt(commands[3]);
+
+            addToCommandList(commands);
+            penColour(parameter1, parameter2, parameter3);
+        }
+        else
+        {
+            invalidCommandMessage("PenColour command must have 3 parameters");
+        }
+    }
+
     private void doResetCommand(String[] commands)
     {
         if (hasParameters(commands))
@@ -466,6 +483,11 @@ public class TurtleGraphics extends LBUGraphics
         return commands.length == 2;
     }
 
+    public boolean hasThreeParameters(String[] commands)
+    {
+        return commands.length == 4;
+    }
+
     public boolean withinFrame(int direction, int distance)
     {
         int angle;
@@ -550,6 +572,12 @@ public class TurtleGraphics extends LBUGraphics
         pointTurtle(startDirection + 90);
     }
 
+    public void penColour(int red, int green, int blue)
+    {
+        Color color = new Color(red, green, blue);
+        setPenColour(color);
+    }
+
 
     @Override
     public void processCommand(String command)
@@ -574,6 +602,7 @@ public class TurtleGraphics extends LBUGraphics
                 case "left" -> doLeftCommand(commands);
                 case "load" -> doLoadCommand(commands);
                 case "move" -> doForwardCommand(commands);
+                case "pencolour" -> doPenColourCommand(commands);
                 case "pendown" -> doDrawOnCommand(commands);
                 case "penup" -> doDrawOffCommand(commands);
                 case "reset" -> doResetCommand(commands);

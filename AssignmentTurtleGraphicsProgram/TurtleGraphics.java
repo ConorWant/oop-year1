@@ -23,7 +23,7 @@ public class TurtleGraphics extends LBUGraphics
             {
                     "about", "black", "blue", "clear", "cyan", "gray", "green",  "magenta",
                     "left","load", "move", "orange", "pencolour", "pendown", "penup", "penwidth", "pink",
-                    "red", "reset", "reverse", "right", "save", "square", "white", "yellow"
+                    "red", "reset", "reverse", "right", "save", "square","triangle", "white", "yellow"
             };
 
     private final String[] COLOURS =
@@ -448,6 +448,37 @@ public class TurtleGraphics extends LBUGraphics
         }
     }
 
+    private void doTriangleCommand(String[] commands)
+    {
+        if (hasOneParameter(commands))
+        {
+            int parameter = checkInt(commands[1]);
+            triangle(parameter);
+            addToCommandList(commands);
+        }
+        else if (hasThreeParameters(commands))
+        {
+            int parameter1 = checkInt(commands[1]);
+            int parameter2 = checkInt(commands[2]);
+            int parameter3 = checkInt(commands[3]);
+
+            if (parameter1 + parameter2 > parameter3 && parameter1 + parameter3 > parameter2
+                    && parameter2 + parameter3 > parameter1)
+            {
+                triangle(parameter1, parameter2, parameter3);
+                addToCommandList(commands);
+            }
+            else
+                invalidCommandMessage("This triangle cannot exist\nThe sum of any two " +
+                        "sides of a triangle must be greater than the third side." );
+        }
+        else
+        {
+            invalidCommandMessage("Triangle command must have either 1 or 3 parameters");
+        }
+
+    }
+
 
     private boolean isCommandValid(String command)
     {
@@ -597,6 +628,38 @@ public class TurtleGraphics extends LBUGraphics
         setStroke(width);
     }
 
+    public void triangle(int sideLength)
+    {
+        drawOn();
+        forward(sideLength);
+        left(120);
+        forward(sideLength);
+        left(120);
+        forward(sideLength);
+        left(120);
+        drawOff();
+    }
+
+    public void triangle(int sideLengthA, int sideLengthB, int sideLengthC)
+    {
+        double angleA = Math.toDegrees(Math.acos((sideLengthB * sideLengthB
+                + sideLengthC * sideLengthC - sideLengthA * sideLengthA) / (2.0 * sideLengthB * sideLengthC)));
+        double angleB = Math.toDegrees(Math.acos((sideLengthA * sideLengthA
+                + sideLengthC * sideLengthC - sideLengthB * sideLengthB) / (2.0 * sideLengthA * sideLengthC)));
+        double angleC = Math.toDegrees(Math.acos((sideLengthA * sideLengthA
+                + sideLengthB * sideLengthB - sideLengthC * sideLengthC) / (2.0 * sideLengthA * sideLengthB)));
+
+        drawOn();
+        forward(sideLengthA);
+        left(180 - (int) angleC);
+        forward(sideLengthB);
+        left(180 - (int) angleA);
+        forward(sideLengthC);
+        left(180 - (int) angleB);
+        drawOff();
+
+    }
+
 
     @Override
     public void processCommand(String command)
@@ -630,6 +693,7 @@ public class TurtleGraphics extends LBUGraphics
                 case "right" -> doRightCommand(commands);
                 case "save" -> doSaveCommand(commands);
                 case "square" -> doSquareCommand(commands);
+                case "triangle" -> doTriangleCommand(commands);
                 default -> invalidCommandMessage(commands[0] + ": Not yet implemented");
             }
 

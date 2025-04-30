@@ -23,7 +23,7 @@ public class TurtleGraphics extends LBUGraphics
             {
                     "about", "black", "blue", "clear", "cyan", "gray", "green",  "magenta",
                     "left","load", "move", "orange", "pendown", "penup", "pink",
-                    "red", "reset", "reverse", "right", "save", "white", "yellow"
+                    "red", "reset", "reverse", "right", "save", "square", "white", "yellow"
             };
 
     private final String[] COLOURS =
@@ -393,6 +393,31 @@ public class TurtleGraphics extends LBUGraphics
         }
     }
 
+    private void doSquareCommand(String[] commands)
+    {
+        if (!hasOneParameter(commands))
+        {
+            invalidCommandMessage("Square command must have 1 parameter");
+            return;
+        }
+        int parameter = checkInt(commands[1]);
+        if (parameter < 0)
+        {
+            invalidCommandMessage("Square parameter must be a positive integer");
+        }
+        else
+        if (withinFrame(getDirection(), parameter))
+        {
+            addToCommandList(commands);
+            square(parameter);
+        }
+        else
+        {
+            invalidCommandMessage("The turtle cannot move outside the window");
+        }
+    }
+
+
     private boolean isCommandValid(String command)
     {
         for (String validCommand : VALID_COMMANDS)
@@ -509,6 +534,22 @@ public class TurtleGraphics extends LBUGraphics
             return false;
     }
 
+    public void square(int sideLength)
+    {
+        int startDirection = getDirection();
+
+        drawOn();
+        forward(sideLength);
+        right();
+        forward(sideLength);
+        right();
+        forward(sideLength);
+        right();
+        forward(sideLength);
+        drawOff();
+        pointTurtle(startDirection + 90);
+    }
+
 
     @Override
     public void processCommand(String command)
@@ -539,6 +580,7 @@ public class TurtleGraphics extends LBUGraphics
                 case "reverse" -> doReverseCommand(commands);
                 case "right" -> doRightCommand(commands);
                 case "save" -> doSaveCommand(commands);
+                case "square" -> doSquareCommand(commands);
                 default -> invalidCommandMessage(commands[0] + ": Not yet implemented");
             }
 

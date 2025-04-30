@@ -715,4 +715,11 @@ public class TurtleGraphics extends LBUGraphics
 
     }
 
+    @Override
+    public void reset()
+    {
+        super.reset();
+        this.setPenColour(Color.red);
+    }
+
 }

@@ -545,4 +545,19 @@ public class TurtleGraphics extends LBUGraphics
         }
     }
 
+    @Override
+    public void about()
+    {
+        super.about();
+        JLabel name = new JLabel("Conor Barron");
+        name.setForeground(Color.red);
+        name.setFont(new Font("Arial", Font.BOLD, 20));
+        name.setBounds(750, 300, 200, 100);
+        name.setLayout(null);
+        MainFrame.add(name);
+        MainFrame.setComponentZOrder(name, 0);
+        MainFrame.repaint();
+
+    }
+
 }

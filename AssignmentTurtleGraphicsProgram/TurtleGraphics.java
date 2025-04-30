@@ -22,7 +22,7 @@ public class TurtleGraphics extends LBUGraphics
     private final String[] VALID_COMMANDS =
             {
                     "about", "black", "blue", "clear", "cyan", "gray", "green",  "magenta",
-                    "left","load", "move", "orange", "pencolour", "pendown", "penup", "pink",
+                    "left","load", "move", "orange", "pencolour", "pendown", "penup", "penwidth", "pink",
                     "red", "reset", "reverse", "right", "save", "square", "white", "yellow"
             };
 
@@ -294,6 +294,20 @@ public class TurtleGraphics extends LBUGraphics
         else
         {
             invalidCommandMessage("PenColour command must have 3 parameters");
+        }
+    }
+
+    private void doPenWidthCommand(String[] commands)
+    {
+        if (hasOneParameter(commands))
+        {
+            int parameter = checkInt(commands[1]);
+            addToCommandList(commands);
+            penWidth(parameter);
+        }
+        else
+        {
+            invalidCommandMessage("PenWidth command must have 1 parameter");
         }
     }
 
@@ -578,6 +592,11 @@ public class TurtleGraphics extends LBUGraphics
         setPenColour(color);
     }
 
+    public void penWidth(int width)
+    {
+        setStroke(width);
+    }
+
 
     @Override
     public void processCommand(String command)
@@ -605,6 +624,7 @@ public class TurtleGraphics extends LBUGraphics
                 case "pencolour" -> doPenColourCommand(commands);
                 case "pendown" -> doDrawOnCommand(commands);
                 case "penup" -> doDrawOffCommand(commands);
+                case "penwidth"-> doPenWidthCommand(commands);
                 case "reset" -> doResetCommand(commands);
                 case "reverse" -> doReverseCommand(commands);
                 case "right" -> doRightCommand(commands);

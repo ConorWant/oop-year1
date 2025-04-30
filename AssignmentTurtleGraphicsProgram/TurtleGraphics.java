@@ -480,22 +480,13 @@ public class TurtleGraphics extends LBUGraphics
     }
 
 
-    private boolean isCommandValid(String command)
-    {
-        for (String validCommand : VALID_COMMANDS)
-        {
-            if (command.equals(validCommand))
-                return true;
-        }
-        return false;
-    }
-
     private boolean isInStringArray(String[] array, String checkValue)
     {
+        String checkValueLower = checkValue.toLowerCase();
         boolean found = false;
         for (String s : array)
         {
-            if (s.equals(checkValue))
+            if (s.equals(checkValueLower))
             {
                 found = true;
                 break;
@@ -666,7 +657,7 @@ public class TurtleGraphics extends LBUGraphics
     {
         String[] commands = command.split(" ");
 
-        if (!isCommandValid(commands[0]))
+        if (!isInStringArray(VALID_COMMANDS, commands[0]))
         {
             invalidCommandMessage(commands[0] + " is not a valid command.");
         }
@@ -677,7 +668,7 @@ public class TurtleGraphics extends LBUGraphics
         }
         else
         {
-            switch (commands[0])
+            switch (commands[0].toLowerCase())
             {
                 case "about" -> doAboutCommand(commands);
                 case "clear" -> doClearCommand(commands);

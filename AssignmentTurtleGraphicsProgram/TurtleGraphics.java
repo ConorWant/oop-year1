@@ -18,6 +18,7 @@ public class TurtleGraphics extends LBUGraphics
     private JButton button;
     private String commandList = "";
     private JPanel panel;
+    private JMenuBar menuBar;
 
     private final String[] VALID_COMMANDS =
             {
@@ -58,6 +59,7 @@ public class TurtleGraphics extends LBUGraphics
         panel.add(scrollPane, BorderLayout.NORTH);
         panel.add(button, BorderLayout.SOUTH);
 
+        menuBar();
         MainFrame.add(panel);
         MainFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         MainFrame.setLayout(new FlowLayout());
@@ -65,6 +67,137 @@ public class TurtleGraphics extends LBUGraphics
         MainFrame.pack();
         MainFrame.setVisible(true);
 
+    }
+
+    private void menuBar()
+    {
+        menuBar = new JMenuBar();
+        JMenu fileMenu = new JMenu("File");
+        JMenuItem save = new JMenuItem("Save");
+        save.addActionListener(e -> doSaveCommand(new String[]{"save"}));
+        JMenuItem load = new JMenuItem("Load");
+        load.addActionListener(e -> doLoadCommand(new String[]{"load"}));
+        JMenuItem reset = new JMenuItem("Reset");
+        reset.addActionListener(e -> doResetCommand(new String[]{"reset"}));
+        JMenuItem clear = new JMenuItem("Clear");
+        clear.addActionListener(e -> doClearCommand(new String[]{"clear"}));
+        JMenuItem about = new JMenuItem("About");
+        about.addActionListener(e -> doAboutCommand(new String[]{"about"}));
+        fileMenu.add(save);
+        fileMenu.add(load);
+        fileMenu.add(reset);
+        fileMenu.add(clear);
+        fileMenu.addSeparator();
+        fileMenu.add(about);
+
+        JMenu commandsMenu = new JMenu("Commands");
+
+        JMenu coloursMenu = new JMenu("Pen Colours");
+        JMenuItem black = new JMenuItem("Black");
+        JMenuItem blue = new JMenuItem("Blue");
+        JMenuItem cyan = new JMenuItem("Cyan");
+        JMenuItem gray = new JMenuItem("Gray");
+        JMenuItem green = new JMenuItem("Green");
+        JMenuItem magenta = new JMenuItem("Magenta");
+        JMenuItem orange = new JMenuItem("Orange");
+        JMenuItem pink = new JMenuItem("Pink");
+        JMenuItem red = new JMenuItem("Red");
+        JMenuItem white = new JMenuItem("White");
+        JMenuItem yellow = new JMenuItem("Yellow");
+        coloursMenu.add(black);
+        black.addActionListener(e -> doColourCommand(new String[]{"black"}));
+        coloursMenu.add(blue);
+        blue.addActionListener(e -> doColourCommand(new String[]{"blue"}));
+        coloursMenu.add(cyan);
+        cyan.addActionListener(e -> doColourCommand(new String[]{"cyan"}));
+        coloursMenu.add(gray);
+        gray.addActionListener(e -> doColourCommand(new String[]{"gray"}));
+        coloursMenu.add(green);
+        green.addActionListener(e -> doColourCommand(new String[]{"green"}));
+        coloursMenu.add(magenta);
+        magenta.addActionListener(e -> doColourCommand(new String[]{"magenta"}));
+        coloursMenu.add(orange);
+        orange.addActionListener(e -> doColourCommand(new String[]{"orange"}));
+        coloursMenu.add(pink);
+        pink.addActionListener(e -> doColourCommand(new String[]{"pink"}));
+        coloursMenu.add(red);
+        red.addActionListener(e -> doColourCommand(new String[]{"red"}));
+        coloursMenu.add(white);
+        white.addActionListener(e -> doColourCommand(new String[]{"white"}));
+        coloursMenu.add(yellow);
+        yellow.addActionListener(e -> doColourCommand(new String[]{"yellow"}));
+
+        JMenuItem penwidth = new JMenuItem("Pen Width");
+        JMenuItem penup = new JMenuItem("Pen Up");
+        JMenuItem pendown = new JMenuItem("Pen Down");
+        commandsMenu.add(penwidth);
+        penwidth.addActionListener(e -> doPenWidthCommand(new String[]{"penwidth", takeOneParameter("Enter new pen width")}));
+        commandsMenu.add(penup);
+        penup.addActionListener(e -> doDrawOffCommand(new String[]{"penup"}));
+        commandsMenu.add(pendown);
+        pendown.addActionListener(e -> doDrawOnCommand(new String[]{"pendown"}));
+
+        JMenu movementMenu = new JMenu("Movement");
+        JMenuItem move = new JMenuItem("Move");
+        move.addActionListener(e -> doForwardCommand(new String[]{"move", takeOneParameter("Enter move distance")}));
+        JMenuItem reverse = new JMenuItem("Reverse");
+        reverse.addActionListener(e -> doReverseCommand(new String[]{"reverse", takeOneParameter("Enter reverse distance")}));
+        JMenuItem left = new JMenuItem("Left");
+        left.addActionListener(e -> doLeftCommand(new String[]{"left", takeOneParameter("Enter angle to turn")}));
+        JMenuItem right = new JMenuItem("Right");
+        right.addActionListener(e -> doRightCommand(new String[]{"right", takeOneParameter("Enter angle to turn")}));
+        movementMenu.add(move);
+        movementMenu.add(reverse);
+        movementMenu.add(left);
+        movementMenu.add(right);
+
+        JMenu shapesMenu = new JMenu("Shapes");
+        JMenuItem square = new JMenuItem("Square");
+        square.addActionListener(e -> doSquareCommand(new String[]{"square", takeOneParameter("Enter length of sides")}));
+        JMenuItem equilateralTriangle = new JMenuItem("Equilateral Triangle");
+        equilateralTriangle.addActionListener(e -> doTriangleCommand(new String[] {"triangle", takeOneParameter("Enter length of side")}));
+        JMenuItem otherTriangles = new JMenuItem("Triangle");
+        otherTriangles.addActionListener(e -> doTriangleCommand(combineStringArrays(new String[] {"triangle"}, takeThreeParameters("Enter length of side"))));
+        shapesMenu.add(square);
+        shapesMenu.add(equilateralTriangle);
+        shapesMenu.add(otherTriangles);
+
+        commandsMenu.add(coloursMenu);
+        commandsMenu.add(movementMenu);
+        commandsMenu.add(shapesMenu);
+
+
+
+        menuBar.add(fileMenu);
+        menuBar.add(commandsMenu);
+
+
+
+
+
+
+        commandsMenu.add(coloursMenu);
+
+
+        MainFrame.setJMenuBar(menuBar);
+    }
+
+    private String takeOneParameter(String message)
+    {
+        return JOptionPane.showInputDialog(message);
+    }
+
+    private String[] takeThreeParameters(String message)
+    {
+        String parameters = JOptionPane.showInputDialog(message);
+        return parameters.split(" ");
+    }
+    public static String[] combineStringArrays(String[] array1, String[] array2)
+    {
+        String[] combined = new String[array1.length + array2.length];
+        System.arraycopy(array1, 0, combined, 0, array1.length);
+        System.arraycopy(array2, 0, combined, array1.length, array2.length);
+        return combined;
     }
 
     private void doAboutCommand(String[] commands)
@@ -132,6 +265,7 @@ public class TurtleGraphics extends LBUGraphics
                     case 1:
                     {
                         clear();
+                        textArea.setText("");
                         break;
                     }
                 }
@@ -501,8 +635,15 @@ public class TurtleGraphics extends LBUGraphics
         try
         {
             parameterInt = Integer.parseInt(parameter);
+            if (parameterInt < 0)
+            {
+                invalidCommandMessage("Parameter must be a positive integer");
+            }
+            else
+                return parameterInt;
+
         }
-        catch (NumberFormatException e)
+        catch (IllegalArgumentException e)
         {
             invalidCommandMessage("Parameter must be a positive integer");
         }

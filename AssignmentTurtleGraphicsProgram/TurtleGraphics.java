@@ -43,6 +43,7 @@ public class TurtleGraphics extends LBUGraphics
     {
         MainFrame = new JFrame();
         textArea = new JTextArea( 23, 15);
+        textArea.setEditable(false);
         panel = new JPanel(new BorderLayout());
         scrollPane = new JScrollPane(textArea);
 
@@ -104,6 +105,7 @@ public class TurtleGraphics extends LBUGraphics
         JMenuItem red = new JMenuItem("Red");
         JMenuItem white = new JMenuItem("White");
         JMenuItem yellow = new JMenuItem("Yellow");
+        JMenuItem customColour = new JMenuItem("Custom Colour");
         coloursMenu.add(black);
         black.addActionListener(e -> doColourCommand(new String[]{"black"}));
         coloursMenu.add(blue);
@@ -126,6 +128,8 @@ public class TurtleGraphics extends LBUGraphics
         white.addActionListener(e -> doColourCommand(new String[]{"white"}));
         coloursMenu.add(yellow);
         yellow.addActionListener(e -> doColourCommand(new String[]{"yellow"}));
+        coloursMenu.add(customColour);
+        customColour.addActionListener(e -> doPenColourCommand(combineStringArrays(new String[] {"pencolour"}, takeThreeParameters("Enter RGB values of custom colour"))));
 
         JMenuItem penwidth = new JMenuItem("Pen Width");
         JMenuItem penup = new JMenuItem("Pen Up");
@@ -313,20 +317,17 @@ public class TurtleGraphics extends LBUGraphics
             return;
         }
         int parameter = checkInt(commands[1]);
-        if (parameter < 0)
+        if (parameter > 0)
         {
-            invalidCommandMessage("Move parameter must be a positive integer");
-        }
-        else
             if (withinFrame(getDirection(), parameter))
             {
                 addToCommandList(commands);
                 forward(parameter);
-            }
-            else
+            } else
             {
                 invalidCommandMessage("The turtle cannot move outside the window");
             }
+        }
     }
 
     private void doLeftCommand(String[] commands)
@@ -466,11 +467,7 @@ public class TurtleGraphics extends LBUGraphics
             return;
         }
         int parameter = checkInt(commands[1]);
-        if (parameter < 0)
-        {
-            invalidCommandMessage("Reverse parameter must be a positive integer");
-        }
-        else
+        if (parameter > 0)
         {
             addToCommandList(commands);
             forward(parameter * -1);
@@ -566,19 +563,16 @@ public class TurtleGraphics extends LBUGraphics
             return;
         }
         int parameter = checkInt(commands[1]);
-        if (parameter < 0)
+        if (parameter >0)
         {
-            invalidCommandMessage("Square parameter must be a positive integer");
-        }
-        else
-        if (withinFrame(getDirection(), parameter))
-        {
-            addToCommandList(commands);
-            square(parameter);
-        }
-        else
-        {
-            invalidCommandMessage("The turtle cannot move outside the window");
+            if (withinFrame(getDirection(), parameter))
+            {
+                addToCommandList(commands);
+                square(parameter);
+            } else
+            {
+                invalidCommandMessage("The turtle cannot move outside the window");
+            }
         }
     }
 

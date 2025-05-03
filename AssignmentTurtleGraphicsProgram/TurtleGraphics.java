@@ -1,8 +1,6 @@
 import javax.imageio.ImageIO;
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.awt.image.BufferedImage;
@@ -11,6 +9,7 @@ import java.util.Arrays;
 import java.util.concurrent.TimeUnit;
 
 import uk.ac.leedsbeckett.oop.LBUGraphics;
+
 
 public class TurtleGraphics extends LBUGraphics
 {
@@ -50,14 +49,7 @@ public class TurtleGraphics extends LBUGraphics
         scrollPane = new JScrollPane(textArea);
 
         button = new JButton("Clear");
-        button.addActionListener(new ActionListener()
-        {
-            @Override
-            public void actionPerformed(ActionEvent e)
-            {
-                doClearCommand(new String[]{"clear"});
-            }
-        });
+        button.addActionListener(e -> doClearCommand(new String[]{"clear"}));
 
         panel.add(scrollPane, BorderLayout.NORTH);
         panel.add(button, BorderLayout.SOUTH);
@@ -131,13 +123,15 @@ public class TurtleGraphics extends LBUGraphics
         coloursMenu.add(yellow);
         yellow.addActionListener(e -> doColourCommand(new String[]{"yellow"}));
         coloursMenu.add(customColour);
-        customColour.addActionListener(e -> doPenColourCommand(combineStringArrays(new String[] {"pencolour"}, takeThreeParameters("Enter RGB values of custom colour"))));
+        customColour.addActionListener(e -> doPenColourCommand(combineStringArrays(
+                new String[] {"pencolour"}, takeThreeParameters("Enter RGB values of custom colour"))));
 
         JMenuItem penwidth = new JMenuItem("Pen Width");
         JMenuItem penup = new JMenuItem("Pen Up");
         JMenuItem pendown = new JMenuItem("Pen Down");
         commandsMenu.add(penwidth);
-        penwidth.addActionListener(e -> doPenWidthCommand(new String[]{"penwidth", takeOneParameter("Enter new pen width")}));
+        penwidth.addActionListener(e -> doPenWidthCommand(
+                new String[]{"penwidth", takeOneParameter("Enter new pen width")}));
         commandsMenu.add(penup);
         penup.addActionListener(e -> doDrawOffCommand(new String[]{"penup"}));
         commandsMenu.add(pendown);
@@ -145,13 +139,17 @@ public class TurtleGraphics extends LBUGraphics
 
         JMenu movementMenu = new JMenu("Movement");
         JMenuItem move = new JMenuItem("Move");
-        move.addActionListener(e -> doForwardCommand(new String[]{"move", takeOneParameter("Enter move distance")}));
+        move.addActionListener(e -> doForwardCommand(
+                new String[]{"move", takeOneParameter("Enter move distance")}));
         JMenuItem reverse = new JMenuItem("Reverse");
-        reverse.addActionListener(e -> doReverseCommand(new String[]{"reverse", takeOneParameter("Enter reverse distance")}));
+        reverse.addActionListener(e -> doReverseCommand(
+                new String[]{"reverse", takeOneParameter("Enter reverse distance")}));
         JMenuItem left = new JMenuItem("Left");
-        left.addActionListener(e -> doLeftCommand(new String[]{"left", takeOneParameter("Enter angle to turn")}));
+        left.addActionListener(e -> doLeftCommand(
+                new String[]{"left", takeOneParameter("Enter angle to turn")}));
         JMenuItem right = new JMenuItem("Right");
-        right.addActionListener(e -> doRightCommand(new String[]{"right", takeOneParameter("Enter angle to turn")}));
+        right.addActionListener(e -> doRightCommand
+                (new String[]{"right", takeOneParameter("Enter angle to turn")}));
         movementMenu.add(move);
         movementMenu.add(reverse);
         movementMenu.add(left);
@@ -159,11 +157,14 @@ public class TurtleGraphics extends LBUGraphics
 
         JMenu shapesMenu = new JMenu("Shapes");
         JMenuItem square = new JMenuItem("Square");
-        square.addActionListener(e -> doSquareCommand(new String[]{"square", takeOneParameter("Enter length of sides")}));
+        square.addActionListener(e -> doSquareCommand(
+                new String[]{"square", takeOneParameter("Enter length of sides")}));
         JMenuItem equilateralTriangle = new JMenuItem("Equilateral Triangle");
-        equilateralTriangle.addActionListener(e -> doTriangleCommand(new String[] {"triangle", takeOneParameter("Enter length of side")}));
+        equilateralTriangle.addActionListener(e -> doTriangleCommand(
+                new String[] {"triangle", takeOneParameter("Enter length of side")}));
         JMenuItem otherTriangles = new JMenuItem("Triangle");
-        otherTriangles.addActionListener(e -> doTriangleCommand(combineStringArrays(new String[] {"triangle"}, takeThreeParameters("Enter length of side"))));
+        otherTriangles.addActionListener(e -> doTriangleCommand(
+                combineStringArrays(new String[] {"triangle"}, takeThreeParameters("Enter length of side"))));
         shapesMenu.add(square);
         shapesMenu.add(equilateralTriangle);
         shapesMenu.add(otherTriangles);
@@ -188,6 +189,113 @@ public class TurtleGraphics extends LBUGraphics
         MainFrame.setJMenuBar(menuBar);
     }
 
+    private void addToCommandList(String[] commands)
+    {
+        String command = String.join(" ", commands);
+        commandList += command + "\n";
+        textArea.append(command + "\n");
+    }
+
+    private int checkInt(String parameter)
+    {
+        int parameterInt = 0;
+        try
+        {
+            parameterInt = Integer.parseInt(parameter);
+            if (parameterInt < 0)
+            {
+                invalidCommandMessage("Parameter must be a positive integer");
+            }
+            else
+                return parameterInt;
+
+        }
+        catch (IllegalArgumentException e)
+        {
+            invalidCommandMessage("Parameter must be a positive integer");
+        }
+        return parameterInt;
+    }
+    private static String[] combineStringArrays(String[] array1, String[] array2)
+    {
+        String[] combined = new String[array1.length + array2.length];
+        System.arraycopy(array1, 0, combined, 0, array1.length);
+        System.arraycopy(array2, 0, combined, array1.length, array2.length);
+        return combined;
+    }
+
+    private void confirmationMessage(Object message)
+    {
+        JOptionPane.showMessageDialog(null, message);
+    }
+
+    private boolean fileExists(String fileName)
+    {
+        File f = new File(fileName);
+        if (f.exists())
+        {
+            JOptionPane.showMessageDialog(null, "File already exists",
+                    "Error", JOptionPane.ERROR_MESSAGE);
+            return true;
+        }
+        else
+            return false;
+    }
+
+    private boolean hasOneParameter(String[] commands)
+    {
+        return commands.length == 2;
+    }
+
+    private boolean hasParameters(String[] commands)
+    {
+        return commands.length > 1;
+    }
+
+    private boolean hasThreeParameters(String[] commands)
+    {
+        return commands.length == 4;
+    }
+
+    private void invalidCommandMessage(Object message)
+    {
+        JOptionPane.showMessageDialog(null, message ,
+                "Invalid command", JOptionPane.ERROR_MESSAGE);
+    }
+
+    private boolean isInStringArray(String[] array, String checkValue)
+    {
+        String checkValueLower = checkValue.toLowerCase();
+        boolean found = false;
+        for (String s : array)
+        {
+            if (s.equals(checkValueLower))
+            {
+                found = true;
+                break;
+            }
+        }
+        return found;
+    }
+
+    private void saveOnExit(JFrame frame)
+    {
+        frame.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+        frame.addWindowListener(new WindowAdapter()
+        {
+            @Override
+            public void windowClosing(WindowEvent e)
+            {
+                if (doSaveCommand(new String[] {"save"}) == 2)
+                {
+                    return;
+                }
+                else
+                    frame.dispose();
+            }
+        });
+    }
+
     private String takeOneParameter(String message)
     {
         return JOptionPane.showInputDialog(message);
@@ -198,12 +306,43 @@ public class TurtleGraphics extends LBUGraphics
         String parameters = JOptionPane.showInputDialog(message);
         return parameters.split(" ");
     }
-    public static String[] combineStringArrays(String[] array1, String[] array2)
+
+    private boolean withinFrame(int direction, int distance)
     {
-        String[] combined = new String[array1.length + array2.length];
-        System.arraycopy(array1, 0, combined, 0, array1.length);
-        System.arraycopy(array2, 0, combined, array1.length, array2.length);
-        return combined;
+        int angle;
+        int endX;
+        int endY;
+        if (direction >= 0 && direction <= 90)
+        {
+            angle = direction;
+            endX = (int) (distance * Math.cos(Math.toRadians(angle))) + getxPos();
+            endY = (int) -(distance * Math.sin(Math.toRadians(angle))) + getyPos();
+        }
+        else if (direction > 90 && direction <= 180)
+        {
+            angle = direction - 90;
+            endX = (int) - (distance * Math.sin(Math.toRadians(angle))) + getxPos();
+            endY = (int) - (distance * Math.cos(Math.toRadians(angle))) + getyPos();
+        }
+        else if ( direction > 180 && direction <= 270)
+        {
+            angle = direction;
+            endX = (int)  -(distance * Math.cos(Math.toRadians(angle))) + getxPos();
+            endY = (int) (distance * Math.sin(Math.toRadians(angle))) + getyPos();
+        }
+        else
+        {
+            angle = direction - 90;
+            endX = (int) (distance * Math.sin(Math.toRadians(angle))) + getxPos();
+            endY = (int) (distance * Math.cos(Math.toRadians(angle))) + getyPos();
+        }
+
+        if (endX > getWidth() || endX < 0 || endY > getHeight() || endY < 0)
+            return false;
+        else
+            return true;
+
+
     }
 
     private void doAboutCommand(String[] commands)
@@ -216,34 +355,6 @@ public class TurtleGraphics extends LBUGraphics
         {
             addToCommandList(commands);
             about();
-        }
-    }
-
-    private void doColourCommand(String[] commands)
-    {
-
-        if (hasParameters(commands))
-        {
-            invalidCommandMessage(commands[0] + "command has 0 parameters");
-        }
-        else
-        {
-            addToCommandList(commands);
-            switch (commands[0])
-            {
-                case "black" -> setPenColour(Color.black);
-                case "blue" -> setPenColour(Color.blue);
-                case "cyan" -> setPenColour(Color.cyan);
-                case "gray" -> setPenColour(Color.gray);
-                case "green" -> setPenColour(Color.green);
-                case "magenta" -> setPenColour(Color.magenta);
-                case "orange" -> setPenColour(Color.orange);
-                case "pink" -> setPenColour(Color.pink);
-                case "red" -> setPenColour(Color.red);
-                case "white" -> setPenColour(Color.white);
-                case "yellow" -> setPenColour(Color.yellow);
-                default -> invalidCommandMessage("Unknown colour: " + commands[0]);
-            }
         }
     }
 
@@ -282,6 +393,34 @@ public class TurtleGraphics extends LBUGraphics
                 textArea.setText("");
             }
 
+        }
+    }
+
+    private void doColourCommand(String[] commands)
+    {
+
+        if (hasParameters(commands))
+        {
+            invalidCommandMessage(commands[0] + "command has 0 parameters");
+        }
+        else
+        {
+            addToCommandList(commands);
+            switch (commands[0])
+            {
+                case "black" -> setPenColour(Color.black);
+                case "blue" -> setPenColour(Color.blue);
+                case "cyan" -> setPenColour(Color.cyan);
+                case "gray" -> setPenColour(Color.gray);
+                case "green" -> setPenColour(Color.green);
+                case "magenta" -> setPenColour(Color.magenta);
+                case "orange" -> setPenColour(Color.orange);
+                case "pink" -> setPenColour(Color.pink);
+                case "red" -> setPenColour(Color.red);
+                case "white" -> setPenColour(Color.white);
+                case "yellow" -> setPenColour(Color.yellow);
+                default -> invalidCommandMessage("Unknown colour: " + commands[0]);
+            }
         }
     }
 
@@ -362,7 +501,7 @@ public class TurtleGraphics extends LBUGraphics
                 if (Arrays.stream(TEXT_EXTENSIONS).anyMatch(extension::equals))
                 {
 
-                    FileReader fileReader = null;
+                    FileReader fileReader;
                     try
                     {
                         fileReader = new FileReader(fileName);
@@ -639,127 +778,18 @@ public class TurtleGraphics extends LBUGraphics
 
     }
 
-
-    private boolean isInStringArray(String[] array, String checkValue)
+    private void penColour(int red, int green, int blue)
     {
-        String checkValueLower = checkValue.toLowerCase();
-        boolean found = false;
-        for (String s : array)
-        {
-            if (s.equals(checkValueLower))
-            {
-                found = true;
-                break;
-            }
-        }
-        return found;
+        Color color = new Color(red, green, blue);
+        setPenColour(color);
     }
 
-    public int checkInt(String parameter)
+    private void penWidth(int width)
     {
-        int parameterInt = 0;
-        try
-        {
-            parameterInt = Integer.parseInt(parameter);
-            if (parameterInt < 0)
-            {
-                invalidCommandMessage("Parameter must be a positive integer");
-            }
-            else
-                return parameterInt;
-
-        }
-        catch (IllegalArgumentException e)
-        {
-            invalidCommandMessage("Parameter must be a positive integer");
-        }
-        return parameterInt;
+        setStroke(width);
     }
 
-    public boolean hasParameters(String[] commands)
-    {
-        return commands.length > 1;
-    }
-
-    public boolean hasOneParameter(String[] commands)
-    {
-        return commands.length == 2;
-    }
-
-    public boolean hasThreeParameters(String[] commands)
-    {
-        return commands.length == 4;
-    }
-
-    public boolean withinFrame(int direction, int distance)
-    {
-        int angle;
-        int endX;
-        int endY;
-        if (direction >= 0 && direction <= 90)
-        {
-            angle = direction;
-            endX = (int) (distance * Math.cos(Math.toRadians(angle))) + getxPos();
-            endY = (int) -(distance * Math.sin(Math.toRadians(angle))) + getyPos();
-        }
-        else if (direction > 90 && direction <= 180)
-        {
-            angle = direction - 90;
-            endX = (int) - (distance * Math.sin(Math.toRadians(angle))) + getxPos();
-            endY = (int) - (distance * Math.cos(Math.toRadians(angle))) + getyPos();
-        }
-        else if ( direction > 180 && direction <= 270)
-        {
-            angle = direction;
-            endX = (int)  -(distance * Math.cos(Math.toRadians(angle))) + getxPos();
-            endY = (int) (distance * Math.sin(Math.toRadians(angle))) + getyPos();
-        }
-        else
-        {
-            angle = direction - 90;
-            endX = (int) (distance * Math.sin(Math.toRadians(angle))) + getxPos();
-            endY = (int) (distance * Math.cos(Math.toRadians(angle))) + getyPos();
-        }
-
-        if (endX > getWidth() || endX < 0 || endY > getHeight() || endY < 0)
-            return false;
-        else
-            return true;
-
-
-    }
-
-    private void invalidCommandMessage(Object message)
-    {
-        JOptionPane.showMessageDialog(null, message ,
-                "Invalid command", JOptionPane.ERROR_MESSAGE);
-    }
-    private void confirmationMessage(Object message)
-    {
-        JOptionPane.showMessageDialog(null, message);
-    }
-
-    private void addToCommandList(String[] commands)
-    {
-        String command = String.join(" ", commands);
-        commandList += command + "\n";
-        textArea.append(command + "\n");
-    }
-
-    private boolean fileExists(String fileName)
-    {
-        File f = new File(fileName);
-        if (f.exists())
-        {
-            JOptionPane.showMessageDialog(null, "File already exists",
-                    "Error", JOptionPane.ERROR_MESSAGE);
-            return true;
-        }
-        else
-            return false;
-    }
-
-    public void square(int sideLength)
+    protected void square(int sideLength)
     {
         int startDirection = getDirection();
 
@@ -775,18 +805,7 @@ public class TurtleGraphics extends LBUGraphics
         pointTurtle(startDirection + 90);
     }
 
-    public void penColour(int red, int green, int blue)
-    {
-        Color color = new Color(red, green, blue);
-        setPenColour(color);
-    }
-
-    public void penWidth(int width)
-    {
-        setStroke(width);
-    }
-
-    public void triangle(int sideLength)
+    protected void triangle(int sideLength)
     {
         drawOn();
         forward(sideLength);
@@ -798,7 +817,7 @@ public class TurtleGraphics extends LBUGraphics
         drawOff();
     }
 
-    public void triangle(int sideLengthA, int sideLengthB, int sideLengthC)
+    protected void triangle(int sideLengthA, int sideLengthB, int sideLengthC)
     {
         double angleA = Math.toDegrees(Math.acos((sideLengthB * sideLengthB
                 + sideLengthC * sideLengthC - sideLengthA * sideLengthA) / (2.0 * sideLengthB * sideLengthC)));
@@ -816,24 +835,6 @@ public class TurtleGraphics extends LBUGraphics
         left(180 - (int) angleB);
         drawOff();
 
-    }
-
-    public void saveOnExit(JFrame frame)
-    {
-        frame.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
-        frame.addWindowListener(new WindowAdapter()
-        {
-            @Override
-            public void windowClosing(WindowEvent e)
-            {
-                if (doSaveCommand(new String[] {"save"}) == 2)
-                {
-                    return;
-                }
-                else
-                    frame.dispose();
-            }
-        });
     }
 
 

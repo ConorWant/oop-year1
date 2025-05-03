@@ -6,6 +6,7 @@ import java.awt.event.WindowEvent;
 import java.awt.image.BufferedImage;
 import java.io.*;
 import java.util.Arrays;
+import java.util.Objects;
 import java.util.concurrent.TimeUnit;
 
 import uk.ac.leedsbeckett.oop.LBUGraphics;
@@ -307,41 +308,8 @@ public class TurtleGraphics extends LBUGraphics
         return parameters.split(" ");
     }
 
-    private boolean withinFrame(int direction, int distance)
+    private void withinFrame()
     {
-        int angle;
-        int endX;
-        int endY;
-        if (direction >= 0 && direction <= 90)
-        {
-            angle = direction;
-            endX = (int) (distance * Math.cos(Math.toRadians(angle))) + getxPos();
-            endY = (int) -(distance * Math.sin(Math.toRadians(angle))) + getyPos();
-        }
-        else if (direction > 90 && direction <= 180)
-        {
-            angle = direction - 90;
-            endX = (int) - (distance * Math.sin(Math.toRadians(angle))) + getxPos();
-            endY = (int) - (distance * Math.cos(Math.toRadians(angle))) + getyPos();
-        }
-        else if ( direction > 180 && direction <= 270)
-        {
-            angle = direction;
-            endX = (int)  -(distance * Math.cos(Math.toRadians(angle))) + getxPos();
-            endY = (int) (distance * Math.sin(Math.toRadians(angle))) + getyPos();
-        }
-        else
-        {
-            angle = direction - 90;
-            endX = (int) (distance * Math.sin(Math.toRadians(angle))) + getxPos();
-            endY = (int) (distance * Math.cos(Math.toRadians(angle))) + getyPos();
-        }
-
-        if (endX > getWidth() || endX < 0 || endY > getHeight() || endY < 0)
-            return false;
-        else
-            return true;
-
 
     }
 
@@ -452,6 +420,10 @@ public class TurtleGraphics extends LBUGraphics
 
     private void doForwardCommand(String[] commands)
     {
+        int startX = getxPos();
+        int startY = getyPos();
+        boolean startPenState = getPenState();
+
         if (!hasOneParameter(commands))
         {
             invalidCommandMessage("Move command must have 1 parameter");
@@ -460,12 +432,25 @@ public class TurtleGraphics extends LBUGraphics
         int parameter = checkInt(commands[1]);
         if (parameter > 0)
         {
-            if (withinFrame(getDirection(), parameter))
+            drawOff();
+            setTurtleSpeed(0);
+            forward(parameter);
+            if (getyPos() > 0 && getyPos() < getHeight() && getxPos() > 0 && getxPos() < getWidth())
             {
-                addToCommandList(commands);
+                setTurtleSpeed(1);
+                setPenState(startPenState);
+                setxPos(startX);
+                setyPos(startY);
+                forward(0);
                 forward(parameter);
+                addToCommandList(commands);
             } else
             {
+                setTurtleSpeed(1);
+                setPenState(startPenState);
+                setxPos(startX);
+                setyPos(startY);
+                forward(0);
                 invalidCommandMessage("The turtle cannot move outside the window");
             }
         }
@@ -736,14 +721,8 @@ public class TurtleGraphics extends LBUGraphics
         int parameter = checkInt(commands[1]);
         if (parameter >0)
         {
-            if (withinFrame(getDirection(), parameter))
-            {
-                addToCommandList(commands);
-                square(parameter);
-            } else
-            {
-                invalidCommandMessage("The turtle cannot move outside the window");
-            }
+            addToCommandList(commands);
+            square(parameter);
         }
     }
 

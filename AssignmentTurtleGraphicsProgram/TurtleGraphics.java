@@ -3,6 +3,8 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.awt.image.BufferedImage;
 import java.io.*;
 import java.util.Arrays;
@@ -62,7 +64,7 @@ public class TurtleGraphics extends LBUGraphics
 
         menuBar();
         MainFrame.add(panel);
-        MainFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        saveOnExit(MainFrame);
         MainFrame.setLayout(new FlowLayout());
         MainFrame.add(this);
         MainFrame.pack();
@@ -494,17 +496,44 @@ public class TurtleGraphics extends LBUGraphics
         }
     }
 
-    private void doSaveCommand(String[] commands)
+    private int doSaveCommand(String[] commands)
     {
         if (!hasParameters(commands))
         {
+            String[] options = {"Image", "List of commands", "Cancel", "Exit without saving"};
+            String fileType = "";
+            int choice = JOptionPane.showOptionDialog(
+                    null,
+                    "Would you like to save your image or a list of commands?",
+                    "Save Options",
+                    JOptionPane.YES_NO_CANCEL_OPTION,
+                    JOptionPane.QUESTION_MESSAGE,
+                    null,
+                    options,
+                    options[2]);
+
+            switch (choice)
+            {
+                case 0:
+                    fileType = ".png";
+                    break;
+                case 1:
+                    fileType = ".txt";
+                    break;
+                case 3:
+                    System.exit(0);
+                    break;
+                default:
+                    return 2;
+            }
             try
             {
                 String fileName = JOptionPane.showInputDialog("Please enter a file name");
+                fileName += fileType;
                 String extension = fileName.split("\\.")[1];
                 if (Arrays.stream(TEXT_EXTENSIONS).anyMatch(extension::equals))
                 {
-                    if (fileExists(fileName)) return;
+                    if (fileExists(fileName)) return 2;
 
                     try
                     {
@@ -514,6 +543,7 @@ public class TurtleGraphics extends LBUGraphics
                         bufferedWriter.close();
                         confirmationMessage(fileName + " saved successfully");
                         addToCommandList(commands);
+                        return 0;
                     } catch (IOException e)
                     {
                         invalidCommandMessage("Error saving file");
@@ -523,13 +553,14 @@ public class TurtleGraphics extends LBUGraphics
                 else if (Arrays.stream(IMAGE_EXTENSIONS).anyMatch(extension::equals))
                 {
                     BufferedImage bufferedImage = getBufferedImage();
-                    if(fileExists(fileName)) return;
+                    if(fileExists(fileName)) return 2;
 
                     try
                     {
                         ImageIO.write(bufferedImage, "png", new File(fileName));
                         confirmationMessage(fileName + " saved successfully");
                         addToCommandList(commands);
+                        return 1;
                     }
                     catch(IOException e)
                     {
@@ -553,6 +584,7 @@ public class TurtleGraphics extends LBUGraphics
         {
             invalidCommandMessage("Save command has 0 parameters");
         }
+        return 2;
     }
 
     private void doSquareCommand(String[] commands)
@@ -786,6 +818,24 @@ public class TurtleGraphics extends LBUGraphics
 
     }
 
+    public void saveOnExit(JFrame frame)
+    {
+        frame.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+        frame.addWindowListener(new WindowAdapter()
+        {
+            @Override
+            public void windowClosing(WindowEvent e)
+            {
+                if (doSaveCommand(new String[] {"save"}) == 2)
+                {
+                    return;
+                }
+                else
+                    frame.dispose();
+            }
+        });
+    }
+
 
     @Override
     public void processCommand(String command)
@@ -847,5 +897,6 @@ public class TurtleGraphics extends LBUGraphics
         super.reset();
         this.setPenColour(Color.red);
     }
+
 
 }

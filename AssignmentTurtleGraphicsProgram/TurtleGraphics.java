@@ -287,14 +287,21 @@ public class TurtleGraphics extends LBUGraphics
             @Override
             public void windowClosing(WindowEvent e)
             {
-                if (doSaveCommand(new String[] {"save"}) == 2)
+                if (!commandList.endsWith("save\n"))
                 {
-                    return;
+                    if (doSaveCommand(new String[]{"save"}) == 2)
+                    {
+                        return;
+                    } else
+                        frame.dispose();
                 }
                 else
+                {
                     frame.dispose();
+                }
             }
         });
+
     }
 
     private String takeOneParameter(String message)
@@ -344,13 +351,16 @@ public class TurtleGraphics extends LBUGraphics
                     case 0:
                     {
                         doSaveCommand(new String[]{"save"});
-                        doClearCommand(new String[]{"clear"});
+                        clear();
+                        textArea.setText("");
+                        commandList = "";
                         break;
                     }
                     case 1:
                     {
                         clear();
                         textArea.setText("");
+                        commandList = "";
                         break;
                     }
                 }
@@ -437,7 +447,7 @@ public class TurtleGraphics extends LBUGraphics
             forward(parameter);
             if (getyPos() > 0 && getyPos() < getHeight() && getxPos() > 0 && getxPos() < getWidth())
             {
-                setTurtleSpeed(1);
+                setTurtleSpeed(3);
                 setPenState(startPenState);
                 setxPos(startX);
                 setyPos(startY);
@@ -844,7 +854,6 @@ public class TurtleGraphics extends LBUGraphics
         else if (isInStringArray(COLOURS, commands[0]))
         {
             doColourCommand(commands);
-            commandList += command + "\n";
         }
         else
         {

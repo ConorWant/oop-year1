@@ -6,7 +6,6 @@ import java.awt.event.WindowEvent;
 import java.awt.image.BufferedImage;
 import java.io.*;
 import java.util.Arrays;
-import java.util.Objects;
 import java.util.concurrent.TimeUnit;
 
 import uk.ac.leedsbeckett.oop.LBUGraphics;
@@ -174,18 +173,9 @@ public class TurtleGraphics extends LBUGraphics
         commandsMenu.add(movementMenu);
         commandsMenu.add(shapesMenu);
 
-
-
         menuBar.add(fileMenu);
         menuBar.add(commandsMenu);
-
-
-
-
-
-
         commandsMenu.add(coloursMenu);
-
 
         MainFrame.setJMenuBar(menuBar);
     }
@@ -217,6 +207,20 @@ public class TurtleGraphics extends LBUGraphics
         }
         return parameterInt;
     }
+
+    private boolean checkRGBValue(int parameter)
+    {
+
+        if (parameter < 0 || parameter > 255)
+        {
+            invalidCommandMessage("Parameter must be a positive integer between 0 and 255");
+            return false;
+        }
+        else
+            return true;
+
+    }
+
     private static String[] combineStringArrays(String[] array1, String[] array2)
     {
         String[] combined = new String[array1.length + array2.length];
@@ -241,6 +245,31 @@ public class TurtleGraphics extends LBUGraphics
         }
         else
             return false;
+    }
+
+    private void drawLine(String[] commands, int startX, int startY, boolean startPenState, int parameter)
+    {
+        drawOff();
+        setTurtleSpeed(0);
+        forward(parameter);
+        if (getyPos() > 0 && getyPos() < getHeight() && getxPos() > 0 && getxPos() < getWidth())
+        {
+            setTurtleSpeed(3);
+            setPenState(startPenState);
+            setxPos(startX);
+            setyPos(startY);
+            forward(0);
+            forward(parameter);
+            addToCommandList(commands);
+        } else
+        {
+            setTurtleSpeed(1);
+            setPenState(startPenState);
+            setxPos(startX);
+            setyPos(startY);
+            forward(0);
+            invalidCommandMessage("The turtle cannot move outside the window");
+        }
     }
 
     private boolean hasOneParameter(String[] commands)
@@ -292,8 +321,11 @@ public class TurtleGraphics extends LBUGraphics
                     if (doSaveCommand(new String[]{"save"}) == 2)
                     {
                         return;
-                    } else
+                    }
+                    else
+                    {
                         frame.dispose();
+                    }
                 }
                 else
                 {
@@ -315,10 +347,6 @@ public class TurtleGraphics extends LBUGraphics
         return parameters.split(" ");
     }
 
-    private void withinFrame()
-    {
-
-    }
 
     private void doAboutCommand(String[] commands)
     {
@@ -442,27 +470,7 @@ public class TurtleGraphics extends LBUGraphics
         int parameter = checkInt(commands[1]);
         if (parameter > 0)
         {
-            drawOff();
-            setTurtleSpeed(0);
-            forward(parameter);
-            if (getyPos() > 0 && getyPos() < getHeight() && getxPos() > 0 && getxPos() < getWidth())
-            {
-                setTurtleSpeed(3);
-                setPenState(startPenState);
-                setxPos(startX);
-                setyPos(startY);
-                forward(0);
-                forward(parameter);
-                addToCommandList(commands);
-            } else
-            {
-                setTurtleSpeed(1);
-                setPenState(startPenState);
-                setxPos(startX);
-                setyPos(startY);
-                forward(0);
-                invalidCommandMessage("The turtle cannot move outside the window");
-            }
+            drawLine(commands, startX, startY, startPenState, parameter);
         }
     }
 
@@ -481,7 +489,7 @@ public class TurtleGraphics extends LBUGraphics
         }
         else
         {
-            invalidCommandMessage("Error loading file");
+            invalidCommandMessage("Left command can have a maximum of 1 parameter");
         }
     }
 
@@ -489,9 +497,33 @@ public class TurtleGraphics extends LBUGraphics
     {
         if (!hasParameters(commands))
         {
+            String[] options = {"Image", "List of commands", "Cancel"};
+            String fileType;
+            int choice = JOptionPane.showOptionDialog(
+                    null,
+                    "Would you like to load an image or execute a list of commands?",
+                    "Load Options",
+                    JOptionPane.YES_NO_CANCEL_OPTION,
+                    JOptionPane.QUESTION_MESSAGE,
+                    null,
+                    options,
+                    options[2]);
+
+            switch (choice)
+            {
+                case 0:
+                    fileType = ".png";
+                    break;
+                case 1:
+                    fileType = ".txt";
+                    break;
+                default:
+                    return;
+            }
             try
             {
                 String fileName = JOptionPane.showInputDialog("Please enter a file name");
+                fileName += fileType;
                 String extension = fileName.split("\\.")[1];
                 if (Arrays.stream(TEXT_EXTENSIONS).anyMatch(extension::equals))
                 {
@@ -529,6 +561,7 @@ public class TurtleGraphics extends LBUGraphics
                     {
                         BufferedImage img = ImageIO.read(new File(fileName));
                         setBufferedImage(img);
+                        confirmationMessage(fileName + " loaded successfully");
                     } catch (IOException e)
                     {
                         invalidCommandMessage("Error loading file");
@@ -559,8 +592,11 @@ public class TurtleGraphics extends LBUGraphics
             int parameter2 = checkInt(commands[2]);
             int parameter3 = checkInt(commands[3]);
 
-            addToCommandList(commands);
-            penColour(parameter1, parameter2, parameter3);
+            if (checkRGBValue(parameter1) && checkRGBValue(parameter2) && checkRGBValue(parameter3))
+            {
+                addToCommandList(commands);
+                penColour(parameter1, parameter2, parameter3);
+            }
         }
         else
         {
@@ -597,16 +633,20 @@ public class TurtleGraphics extends LBUGraphics
 
     private void doReverseCommand(String[] commands)
     {
+        int startX = getxPos();
+        int startY = getyPos();
+        boolean startPenState = getPenState();
+
         if (!hasOneParameter(commands))
         {
-            invalidCommandMessage("Reverse command must have 1 parameter");
+            invalidCommandMessage("Move command must have 1 parameter");
             return;
         }
         int parameter = checkInt(commands[1]);
         if (parameter > 0)
         {
-            addToCommandList(commands);
-            forward(parameter * -1);
+            parameter = parameter * -1;
+            drawLine(commands, startX, startY, startPenState, parameter);
         }
     }
 
